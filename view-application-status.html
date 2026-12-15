@@ -24,24 +24,85 @@
   <link rel="stylesheet" href="style.css"/>
 
   <style>
-    .vas-page {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 48px 20px 80px;
-      display: flex;
-      align-items: flex-start;
-      gap: 24px;
+    /* ── Application history (replaces the search form) ── */
+    .vas-page { max-width: 880px; margin: 0 auto; padding: 40px 20px 80px; display: block; }
+    .vas-history-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; margin-bottom: 18px; }
+    .vas-history-head h2 { font-family: 'Oswald', sans-serif; font-size: 1.6rem; color: #0d1f4e; letter-spacing: 0.03em; text-transform: uppercase; margin: 0; }
+    .vas-history-head p { margin: 0; font-size: 0.9rem; color: #5a6070; }
+    .vas-app-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+    .vas-app-card {
+      width: 100%; display: flex; align-items: center; gap: 16px; text-align: left; cursor: pointer;
+      background: #fff; border: 1.5px solid #e2e5ef; border-left: 5px solid #b8973a; border-radius: 12px;
+      padding: 16px 20px; box-shadow: 0 2px 10px rgba(13,31,78,0.05); font: inherit; color: inherit;
+      transition: box-shadow .2s, border-color .2s, transform .15s;
+    }
+    .vas-app-card:hover { box-shadow: 0 6px 20px rgba(13,31,78,0.12); border-color: #b8973a; }
+    .vas-app-card:active { transform: translateY(1px); }
+    .vas-app-card:focus-visible { outline: 3px solid #b8973a; outline-offset: 2px; }
+    .vas-app-card.vas-edge-remark { border-left-color: #c0392b; }
+    .vas-app-card.vas-edge-payment_needed { border-left-color: #6b4c11; }
+    .vas-app-card.vas-edge-permit_ready { border-left-color: #1a7f37; }
+    .vas-app-main { flex: 1 1 auto; min-width: 0; }
+    .vas-app-type { font-family: 'Oswald', sans-serif; font-size: 1.05rem; font-weight: 600; color: #0d1f4e; letter-spacing: 0.02em; margin-bottom: 6px; }
+    .vas-app-meta { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 0.86rem; color: #1f2937; }
+    .vas-app-meta span { display: flex; flex-direction: column; gap: 1px; }
+    .vas-app-meta em { font-style: normal; font: 700 0.68rem 'Source Sans 3', sans-serif; letter-spacing: 0.07em; text-transform: uppercase; color: #8a6d1c; }
+    .vas-app-meta strong { font-weight: 600; letter-spacing: 0.02em; }
+    .vas-app-chev { flex: 0 0 auto; color: #9aa1b5; }
+    .vas-app-status { flex: 0 0 auto; }
+    .vas-history-state { background: #fff; border: 1.5px dashed #d0d4e0; border-radius: 12px; padding: 40px 24px; text-align: center; color: #5a6070; }
+    .vas-history-state h3 { font-family: 'Oswald', sans-serif; color: #0d1f4e; font-size: 1.15rem; letter-spacing: 0.03em; text-transform: uppercase; margin: 0 0 8px; }
+    .vas-history-state p { margin: 0 auto 16px; max-width: 420px; line-height: 1.6; font-size: 0.92rem; }
+    .vas-state-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .vas-state-btn { display: inline-block; text-decoration: none; cursor: pointer; border: 1.5px solid #0d1f4e; background: #fff; color: #0d1f4e; border-radius: 8px; padding: 10px 18px; font: 700 0.85rem 'Source Sans 3', sans-serif; }
+    .vas-state-btn.primary { background: #b8973a; border-color: #b8973a; color: #fff; }
+    .vas-state-btn:focus-visible { outline: 3px solid #b8973a; outline-offset: 2px; }
+    .vas-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; background: none; border: 0; cursor: pointer; color: #0d1f4e; font: 700 0.88rem 'Source Sans 3', sans-serif; padding: 6px 4px; border-radius: 6px; }
+    .vas-back:hover { color: #8a6d1c; }
+    .vas-back:focus-visible { outline: 3px solid #b8973a; outline-offset: 2px; }
+    @media (max-width: 640px) {
+      .vas-app-card { flex-wrap: wrap; padding: 14px 16px; }
+      .vas-app-main { flex-basis: 100%; }
+      .vas-app-chev { margin-left: auto; }
     }
 
-    .vas-search-col {
-      flex: 0 0 380px;
-      position: sticky;
-      top: 24px;
-    }
 
-    .vas-results-col {
-      flex: 1 1 auto;
-      min-width: 0;
+    /* ── Filter / sort / view toolbar and pager ── */
+    .vas-toolbar {
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 14px; margin: 0 0 16px;
+      background: #fff; border: 1.5px solid #e2e5ef; border-radius: 12px; padding: 14px 16px;
+    }
+    .vas-toolbar[hidden], .vas-pager[hidden] { display: none; }
+    .vas-tool { display: flex; flex-direction: column; gap: 5px; flex: 1 1 170px; min-width: 0; }
+    .vas-tool:first-child { flex: 1.3 1 215px; }
+    .vas-tool-small { flex: 0 0 80px; }
+    .vas-tool label { font: 700 0.68rem 'Source Sans 3', sans-serif; letter-spacing: 0.07em; text-transform: uppercase; color: #8a6d1c; }
+    .vas-tool select {
+      width: 100%; box-sizing: border-box; font: 0.9rem 'Source Sans 3', sans-serif; color: #1f2937;
+      padding: 9px 28px 9px 10px; border: 1.5px solid #d0d4e0; border-radius: 8px; background-color: #f8f9fc; cursor: pointer;
+    }
+    .vas-tool select:focus-visible { outline: 3px solid #b8973a; outline-offset: 1px; background-color: #fff; }
+    .vas-clear {
+      flex: 0 0 auto; background: none; border: 1.5px solid #0d1f4e; color: #0d1f4e; border-radius: 8px; padding: 9px 12px;
+      font: 700 0.8rem 'Source Sans 3', sans-serif; cursor: pointer;
+    }
+    .vas-clear:hover:not([disabled]) { background: #0d1f4e; color: #fff; }
+    .vas-clear[disabled] { opacity: .45; cursor: not-allowed; }
+    .vas-clear:focus-visible { outline: 3px solid #b8973a; outline-offset: 2px; }
+    .vas-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 20px; }
+    .vas-page-btn {
+      min-width: 38px; height: 38px; padding: 0 12px; border: 1.5px solid #d0d4e0; background: #fff; color: #0d1f4e;
+      border-radius: 8px; font: 700 0.85rem 'Source Sans 3', sans-serif; cursor: pointer;
+    }
+    .vas-page-btn:hover:not([disabled]):not([aria-current]) { border-color: #b8973a; }
+    .vas-page-btn[aria-current="page"] { background: #0d1f4e; border-color: #0d1f4e; color: #fff; cursor: default; }
+    .vas-page-btn[disabled] { opacity: .45; cursor: not-allowed; }
+    .vas-page-btn:focus-visible { outline: 3px solid #b8973a; outline-offset: 2px; }
+    .vas-page-gap { color: #9aa1b5; padding: 0 2px; }
+    @media (max-width: 640px) {
+      .vas-tool, .vas-tool:first-child { flex: 1 1 calc(50% - 8px); }
+      .vas-tool-small { flex: 1 1 calc(50% - 8px); }
+      .vas-clear { flex: 1 1 100%; }
     }
 
     .vas-search-card {
@@ -401,6 +462,40 @@
     
     
 
+
+    /* Remark replies: Submit Document 1 / 2 / 3 */
+    .vas-slot-hint { margin: 0 0 10px !important; font-size: 0.8rem !important; color: #6b7280 !important; }
+    .vas-slots { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+    .vas-slot { display: flex; flex-direction: column; gap: 5px; max-width: 220px; min-width: 0; }
+    .vas-slot .vas-alert-editbtn { justify-content: center; }
+    .vas-slot .vas-alert-editbtn[disabled] { opacity: .6; cursor: progress; }
+    .vas-slot-status { font: 0.76rem/1.4 'Source Sans 3', sans-serif; color: #6b7280; overflow-wrap: anywhere; }
+    .vas-slot.is-done .vas-alert-editbtn { background: #1a7f37; border-color: #1a7f37; color: #fff; }
+    .vas-slot.is-done .vas-slot-status { color: #1a7f37; font-weight: 600; }
+    .vas-slot.is-error .vas-slot-status { color: #c0392b; font-weight: 600; }
+    .vas-slot .vas-alert-editbtn:focus-visible { outline: 3px solid #b8973a; outline-offset: 2px; }
+
+
+    /* Business permit download (Permit Ready) */
+    .vas-permit {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 16px;
+      background: #e6f4ea; border: 1.5px solid #b7dfc2; border-left: 5px solid #1a7f37; border-radius: 12px; padding: 16px 20px;
+    }
+    .vas-permit-text { flex: 1 1 260px; min-width: 0; }
+    .vas-permit-text strong { display: block; font-family: 'Oswald', sans-serif; font-size: 1.02rem; letter-spacing: 0.03em; color: #14532d; margin-bottom: 2px; }
+    .vas-permit-text p { margin: 0; font-size: 0.86rem; color: #3b5b45; line-height: 1.5; }
+    .vas-permit-btn {
+      flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+      background: #1a7f37; color: #fff; border: 1.5px solid #1a7f37; border-radius: 8px; padding: 11px 20px;
+      font: 700 0.9rem 'Oswald', sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .vas-permit-btn:hover:not([disabled]) { background: #14632b; border-color: #14632b; }
+    .vas-permit-btn[disabled] { opacity: .65; cursor: progress; }
+    .vas-permit-btn:focus-visible { outline: 3px solid #b8973a; outline-offset: 2px; }
+    .vas-permit-msg { flex: 1 1 100%; font: 600 0.82rem 'Source Sans 3', sans-serif; color: #c0392b; }
+    .vas-permit-msg:empty { display: none; }
+    @media (max-width: 640px) { .vas-permit-btn { width: 100%; } }
+
     /* Payment instructions block */
     .vas-payment {
       background: rgba(107,76,17,0.06);
@@ -522,9 +617,6 @@
     
 
     @media (max-width: 900px) {
-      .vas-page { flex-direction: column; }
-      .vas-search-col { flex-basis: auto; width: 100%; position: static; }
-      .vas-results-col { width: 100%; }
     }
 
     @media (max-width: 700px) {
@@ -607,50 +699,56 @@
   <!-- ============================================================
     APPLICATION STATUS SEARCH
   ============================================================ -->
-  <main class="vas-page">
+  <main class="vas-page" id="vasMain">
 
-    <div class="vas-search-col">
-      <div class="vas-search-card">
-      <div class="vas-search-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
+    <!-- List: the signed-in user's application history -->
+    <div id="vasHistoryView">
+      <div class="vas-history-head">
+        <h2 id="vasHistoryTitle" tabindex="-1">Your Applications</h2>
+        <p id="vasHistorySub" aria-live="polite"></p>
       </div>
-      <h2>Check Your Application Status</h2>
-      <p class="vas-search-note">Enter your <strong>business ID</strong> or <strong>control number</strong>, plus the <strong>email address</strong> or <strong>mobile number</strong> used on your application, to verify it's really you before viewing your status.</p>
-
-      <form id="vasSearchForm" class="vas-search-form" onsubmit="return vasHandleSearch(event)">
-        <input type="text" id="vasSearchInput" class="vas-search-input"
-               placeholder="e.g. your business ID or control number (e.g. BNP0710260001)" autocomplete="off">
-        <input type="text" id="vasVerifyInput" class="vas-search-input"
-               placeholder="Email address or mobile number used on your application" autocomplete="off">
-        <button type="submit" class="vas-search-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-          Search
-        </button>
-      </form>
-
-      <div id="vasSearchError" class="vas-search-error" style="display:none;">Please enter your business ID or control number, and the email or mobile number used on your application.</div>
-
-      <!-- DEV NOTE: remove this hint once real backend lookup is connected -->
-      <p class="vas-demo-hint">For testing, search <strong>one</strong> control number at a time. Try any of: <strong>BNP0710260001</strong>, <strong>BNP0709260002</strong>, <strong>BNP0708260003</strong>, <strong>BNP0705260004</strong>, <strong>BNP0701260005</strong>, <strong>BNP0628260006</strong>, or <strong>BNP0620260007</strong> — all verify with <strong>juan@email.com</strong> (or <strong>09171234567</strong>). Also try <strong>BNP0707260008</strong> (Maria Santos, <strong>maria@email.com</strong>) and <strong>BNP0706260009</strong> (Ana Reyes, <strong>ana@email.com</strong>).</p>
+      <div class="vas-toolbar" id="vasToolbar" role="group" aria-label="Filter, sort and view options" hidden>
+        <div class="vas-tool">
+          <label for="vasFilterStatus">Status</label>
+          <select id="vasFilterStatus" onchange="vasSetView('status', this.value)"></select>
+        </div>
+        <div class="vas-tool">
+          <label for="vasFilterType">Application type</label>
+          <select id="vasFilterType" onchange="vasSetView('type', this.value)"></select>
+        </div>
+        <div class="vas-tool">
+          <label for="vasSort">Sort by</label>
+          <select id="vasSort" onchange="vasSetView('sort', this.value)">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="status">Needs attention</option>
+          </select>
+        </div>
+        <div class="vas-tool vas-tool-small">
+          <label for="vasPageSize">Show</label>
+          <select id="vasPageSize" onchange="vasSetView('size', this.value)">
+            <option value="10">10</option>
+            <option value="50">50</option>
+            <option value="all">All</option>
+          </select>
+        </div>
+        <button type="button" class="vas-clear" id="vasClear" onclick="vasClearFilters()" disabled>Clear filters</button>
       </div>
+
+      <div id="vasHistoryBody" aria-busy="true">
+        <div class="vas-history-state"><p>Loading your applications…</p></div>
+      </div>
+
+      <nav class="vas-pager" id="vasPager" aria-label="Pages of applications" hidden></nav>
     </div>
 
-    <div class="vas-results-col">
-      <div id="vasResults" class="vas-results">
-        <div class="vas-results-empty">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 12px;">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-          </svg>
-          <p>Your application status will appear here once you search.</p>
-        </div>
-      </div>
+    <!-- Detail: one application (timeline, remarks, payment, printable copies) -->
+    <div id="vasDetailView" hidden>
+      <button type="button" class="vas-back" onclick="vasShowHistory()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to your applications
+      </button>
+      <div id="vasResults" class="vas-results vas-has-content" tabindex="-1"></div>
     </div>
 
   </main><!-- end .vas-page -->
@@ -804,13 +902,10 @@
        Business Lines" reference table. Keys match the Category options in
        pre-assessment.html's Line of Business section.
 
-       NOTE: This list is NOT shown to the user directly. It represents the
-       pool of documents a Business Bureau representative can choose from
-       when reviewing an application. The representative selects only the
-       specific document(s) that actually apply to that applicant — that
-       selection (see `selectedDocs` on each demo record below) is what
-       gets shown to the user as upload fields. Categories without an exact
-       match in the source table use a reasonable general requirement. ── */
+       NOTE: Reference list only — no longer shown or used. A Business Bureau
+       representative now leaves a free-text comment on a remark, and the
+       applicant replies with Submit Document 1 / 2 / 3. Kept in case staff
+       want the category-to-document pool for their own reference. ── */
     const VAS_CATEGORY_DOCS = {
       'Agricultural Machineries': ['Land Transportation Office (LTO) Certificate of Registration for each unit, as applicable'],
       'Amusement, Sports, and Recreational Centers and Places': ['City Development Council Clearance', 'Sangguniang Panlungsod (SP) Ordinance/Resolution'],
@@ -845,50 +940,58 @@
     const VAS_DEMO_RECORDS = {
       'BNP0710260001': {
         controlNo: 'BNP0710260001', applicant: 'Juan Dela Cruz', business: 'JDC Trading Co.',
-        email: 'juan@email.com', phone: '09171234567',
         type: 'New Business Permit (Online)', submitted: 'July 10, 2026',
         status: 'under_review',
         note: 'Your application has been received and is in queue for review by the Business Bureau.'
       },
       'BNP0709260002': {
         controlNo: 'BNP0709260002', applicant: 'Juan Dela Cruz', business: 'JDC Trading Co.',
-        email: 'juan@email.com', phone: '09171234567',
         type: 'New Business Permit (Online)', submitted: 'July 9, 2026',
         status: 'under_review',
         note: 'A Business Bureau representative is currently reviewing your application.'
       },
       'BNP0708260003': {
         controlNo: 'BNP0708260003', applicant: 'Juan Dela Cruz', business: 'JDC Trading Co.',
-        email: 'juan@email.com', phone: '09171234567',
         type: 'New Business Permit (Online)', submitted: 'July 8, 2026',
         status: 'remark',
         timelineKey: 'under_review',
         category: 'Food Handling',
         // Representative selected only these 2 from the Food Handling candidate list —
         // not the full list, and could include documents outside the category list too.
-        // selectedDocs is entirely optional — a remark doesn't have to reference any
-        // documents at all (see BNP0706260009 below for a remark with none).
-        selectedDocs: ['Sanitary Permit', 'Food and Drug Administration (FDA) Certificate of Product Registration or Notification'],
         remark: 'Based on your declared business line (Food Handling), please submit a Sanitary Permit and an FDA Certificate of Product Registration or Notification. We need these before we can proceed with your pre-assessment.',
         note: 'Your application is on hold pending your response to the representative\'s remark below.'
       },
       'BNP0705260004': {
         controlNo: 'BNP0705260004', applicant: 'Juan Dela Cruz', business: 'JDC Trading Co.',
-        email: 'juan@email.com', phone: '09171234567',
         type: 'New Business Permit (Online)', submitted: 'July 5, 2026',
         status: 'under_review',
         forwarded: true, // application has been sent to Regulatory Offices for pre-assessment —
                           // this is what triggers the printable UAF/Line of Business downloads,
                           // not the "Under Review" status generally
         address: 'Ground Floor, Sangguniang Panlungsod Building, San Pedro Street, Poblacion District, Davao City',
+        // The submitted Unified Application Form, keyed by the form's field ids
+        // (see annex1-pdf.js). The server returns this for each application.
+        uaf: {
+          appType: 'new', appFreq: 'annual', bizStructure: 'sole', spGender: 'male',
+          dtiReg: 'DTI-2026-0045123', tin: '123-456-789-000', bizName: 'JDC Trading Co.', tradeName: '',
+          ownerSurname: 'Dela Cruz', ownerGiven: 'Juan', ownerMiddle: 'Santos', ownerSuffix: '',
+          houseNo: '', bldgName: 'Sangguniang Panlungsod Bldg.', street: 'San Pedro Street', barangay: 'Poblacion District',
+          cityMun: 'Davao City', province: 'Davao del Sur', zipCode: '8000',
+          telNo: '(082) 241-1000', mobileNo: '0917 123 4567', email: 'juan.delacruz@example.com',
+          sameAsMain: true, bizActivity: 'main', bizArea: '120', floorArea: '90',
+          empMale: '5', empFemale: '4', empResiding: '6', dvMoto: '1', dvVan: '0',
+          ownership: 'yes', taxDecNo: 'TD-2020-0456', taxIncentive: 'no',
+          bizDesc: 'Retail of groceries and general merchandise, with a small eatery.',
+          printedName: 'Juan S. Dela Cruz', designation: 'Owner'
+        },
         // lobCode and psic are filled in by the representative while the
         // application is Under Review — they are not entered by the applicant.
         lineOfBusiness: [
           {
             category: 'Retailers',
             capital: '150,000',
-            lobCode: '4711 - Retail Sale in Non-Specialized Stores with Food, Beverages Predominating',
-            psic: '4711',
+            lobCode: '47111 - Retail selling in groceries',
+            psic: '47111',
             products: 'General Merchandise, Groceries',
             units: '25',
             grossSales: 'N/A (New Business)'
@@ -896,8 +999,8 @@
           {
             category: 'Food Handling',
             capital: '50,000',
-            lobCode: '5610 - Restaurants and Mobile Food Service Activities',
-            psic: '5610',
+            lobCode: '56105 - Activities of carinderia or eatery',
+            psic: '56105',
             products: 'Cooked Food, Beverages',
             units: '10',
             grossSales: 'N/A (New Business)'
@@ -905,9 +1008,35 @@
         ],
         note: 'Your application has been forwarded to the concerned Regulatory Offices for pre-assessment.'
       },
+      'BNP0703260011': {
+        controlNo: 'BNP0703260011', applicant: 'Juan Dela Cruz', business: 'Dela Cruz General Services',
+        type: 'New Business Permit (Online)', submitted: 'July 3, 2026',
+        status: 'under_review',
+        forwarded: true,
+        address: 'Door 4, Rizal Street, Poblacion District, Davao City',
+        // Three lines of business: the downloaded PDF gets a second page (Line of Business sheet)
+        uaf: {
+          appType: 'new', appFreq: 'annual', bizStructure: 'sole', spGender: 'male',
+          dtiReg: 'DTI-2026-0051877', tin: '123-456-789-000', bizName: 'Dela Cruz General Services', tradeName: 'DC Services',
+          ownerSurname: 'Dela Cruz', ownerGiven: 'Juan', ownerMiddle: 'Santos', ownerSuffix: '',
+          houseNo: 'Door 4', bldgName: '', street: 'Rizal Street', barangay: 'Poblacion District',
+          cityMun: 'Davao City', province: 'Davao del Sur', zipCode: '8000',
+          telNo: '', mobileNo: '0917 123 4567', email: 'juan.delacruz@example.com',
+          sameAsMain: true, bizActivity: 'main', bizArea: '80', floorArea: '60',
+          empMale: '3', empFemale: '2', empResiding: '4', dvMoto: '2', dvVan: '1',
+          ownership: 'no', taxIncentive: 'no',
+          bizDesc: 'Sari-sari store, fast-food counter and convenience retail.',
+          printedName: 'Juan S. Dela Cruz', designation: 'Owner'
+        },
+        lineOfBusiness: [
+          { category: 'Retailers', capital: '80,000', lobCode: '47113 - Retail selling in sari-sari stores', psic: '47113', products: 'Sari-sari goods, load, snacks', units: '1', grossSales: 'N/A (New Business)' },
+          { category: 'Food Handling', capital: '120,000', lobCode: '56102 - Fast-food restaurants operations, including quick service restaurant', psic: '56102', products: 'Burgers, fries, beverages', units: '1', grossSales: 'N/A (New Business)' },
+          { category: 'Retailers', capital: '60,000', lobCode: '47114 - Retail selling in convenience stores', psic: '47114', products: 'Packaged food, toiletries, drinks', units: '1', grossSales: 'N/A (New Business)' }
+        ],
+        note: 'Your application has been forwarded to the concerned Regulatory Offices for pre-assessment.'
+      },
       'BNP0701260005': {
         controlNo: 'BNP0701260005', applicant: 'Juan Dela Cruz', business: 'JDC Trading Co.',
-        email: 'juan@email.com', phone: '09171234567',
         type: 'New Business Permit (Online)', submitted: 'July 1, 2026',
         status: 'payment_needed',
         paid: false,
@@ -924,7 +1053,6 @@
       },
       'BNP0628260006': {
         controlNo: 'BNP0628260006', applicant: 'Juan Dela Cruz', business: 'JDC Trading Co.',
-        email: 'juan@email.com', phone: '09171234567',
         type: 'New Business Permit (Online)', submitted: 'June 28, 2026',
         status: 'payment_needed',
         paid: true,
@@ -932,36 +1060,40 @@
       },
       'BNP0620260007': {
         controlNo: 'BNP0620260007', applicant: 'Juan Dela Cruz', business: 'JDC Trading Co.',
-        email: 'juan@email.com', phone: '09171234567',
         type: 'New Business Permit (Online)', submitted: 'June 20, 2026',
         status: 'permit_ready',
         note: 'Your business permit is ready. Please claim it at the Business Bureau, Ground Floor, Sangguniang Panlungsod Building.'
       },
       'BNP0707260008': {
         controlNo: 'BNP0707260008', applicant: 'Maria Santos', business: 'Santos Sand & Gravel Supply',
-        email: 'maria@email.com', phone: '09181234567',
         type: 'New Business Permit (Online)', submitted: 'July 7, 2026',
         status: 'remark',
         timelineKey: 'under_review',
         category: 'Sand and Gravel Quarries',
         // Representative selected the single applicable permit from the candidate list.
-        selectedDocs: ['Commercial Sand and Gravel Permit'],
         remark: 'Please submit a Commercial Sand and Gravel Permit for your declared business line. We can\'t proceed with pre-assessment until this is on file.',
         note: 'Your application is on hold pending your response to the representative\'s remark below.'
       },
       'BNP0706260009': {
         controlNo: 'BNP0706260009', applicant: 'Ana Reyes', business: 'Reyes Wellness Spa',
-        email: 'ana@email.com', phone: '09191234567',
         type: 'New Business Permit (Online)', submitted: 'July 6, 2026',
         status: 'remark',
         timelineKey: 'under_review',
         category: 'Sauna Baths and Massage Clinics',
-        // No selectedDocs here on purpose — this remark is a clarification
-        // request about the applicant's declared business activity, not a
-        // request for documents. Demonstrates that a remark can be about
-        // anything the representative needs clarified, not only paperwork.
         remark: 'We noticed your declared business activity is "Sauna Baths and Massage Clinics." Will your establishment also offer facial or skincare services? If so, this may need to be added as a separate line of business. Please clarify so we can proceed with your pre-assessment.',
         note: 'Your application is on hold pending your response to the representative\'s remark below.'
+      },
+      'OCP0612260013': {
+        controlNo: 'OCP0612260013', applicant: 'Juan Dela Cruz', business: 'ABC Corp',
+        type: 'Occupational Permit (Online)', submitted: 'June 12, 2026',
+        status: 'permit_ready',
+        note: 'Your Occupational Permit is ready. It is digitally signed and can be downloaded below.'
+      },
+      'RNP0105260010': {
+        controlNo: 'RNP0105260010', applicant: 'Juan Dela Cruz', business: 'JDC Trading Co.',
+        type: 'Renewal of Business Permit (Online)', submitted: 'January 5, 2026',
+        status: 'permit_ready',
+        note: 'Your renewed business permit is ready. Please claim it at the Business Bureau, Ground Floor, Sangguniang Panlungsod Building.'
       }
     };
 
@@ -990,35 +1122,28 @@
       let extraHTML = '';
 
       if (hasRemark) {
-        const hasDocs = Array.isArray(record.selectedDocs) && record.selectedDocs.length > 0;
-        const docListHTML = hasDocs
-          ? `<div class="vas-alert-doclabel">Documents to submit:</div>
-             <ul class="vas-alert-doclist">${record.selectedDocs.map(docName => `<li>${docName}</li>`).join('')}</ul>`
-          : '';
+        // The representative only leaves a comment. The applicant replies by
+        // submitting up to three documents (Submit Document 1, 2 and 3).
+        const upIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
+        const slots = [1, 2, 3].map(function (n) {
+          return `<div class="vas-slot" data-slot="${n}">
+              <button type="button" class="vas-alert-editbtn" onclick="vasPickDoc('${vasEsc(record.controlNo)}', ${n})">${upIcon}<span class="vas-slot-label">Submit Document ${n}</span></button>
+              <input type="file" class="vas-slot-input" accept=".jpg,.jpeg,.png" hidden tabindex="-1" aria-label="Choose file for Document ${n}" onchange="vasSendDoc('${vasEsc(record.controlNo)}', ${n}, this)">
+              <div class="vas-slot-status" aria-live="polite"></div>
+            </div>`;
+        }).join('');
 
         extraHTML += `
-          <div class="vas-alert">
+          <div class="vas-alert" id="vasRemarkCard">
             <div class="vas-alert-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             </div>
-            <div style="flex:1;">
+            <div style="flex:1; min-width:0;">
               <strong>Remark from Business Bureau</strong>
-              <p>${record.remark}</p>
-              ${docListHTML}
-              <div class="vas-alert-editrow">
-                <a href="pre-assessment.html" class="vas-alert-editbtn">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                  Edit Unified Application Form
-                </a>
-                <a href="pre-assessment.html" class="vas-alert-editbtn">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                  Edit Line of Business
-                </a>
-                <a href="pre-assessment.html" class="vas-alert-editbtn">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                  Edit Additional Documents
-                </a>
-              </div>
+              <p>${vasEsc(record.remark)}</p>
+              <div class="vas-alert-doclabel">Submit documents</div>
+              <p class="vas-slot-hint">Upload up to three files in reply to this remark. JPG, JPEG or PNG, up to 10 MB each.</p>
+              <div class="vas-slots">${slots}</div>
             </div>
           </div>
         `;
@@ -1027,16 +1152,12 @@
       if (record.forwarded) {
         extraHTML += `
           <div class="vas-downloads">
-            <strong>Printable Copies for Regulatory Offices</strong>
-            <p>Some Regulatory Offices may require a printed copy of your application during pre-assessment. You may download these for your reference:</p>
+            <strong>Printable Copy for Regulatory Offices</strong>
+            <p>Some Regulatory Offices may require a printed copy of your application during pre-assessment. You may download this for your reference:</p>
             <div class="vas-downloads-row">
               <button type="button" class="vas-download-btn" onclick="vasDownloadUAF('${record.controlNo}')">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 Unified Application Form
-              </button>
-              <button type="button" class="vas-download-btn" onclick="vasDownloadLOB('${record.controlNo}')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Line of Business
               </button>
             </div>
           </div>
@@ -1064,11 +1185,29 @@
         `;
       }
 
+      /* Application done: the business permit can be downloaded right away */
+      let permitHTML = '';
+      if (record.status === 'permit_ready') {
+        permitHTML = `
+          <div class="vas-permit">
+            <div class="vas-permit-text">
+              <strong>Your Business Permit is ready</strong>
+              <p>Download a copy of your permit now. Keep it for your records.</p>
+            </div>
+            <button type="button" class="vas-permit-btn" id="vasPermitBtn" onclick="vasDownloadPermit('${vasEsc(record.controlNo)}')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download Business Permit</span>
+            </button>
+            <div class="vas-permit-msg" id="vasPermitMsg" aria-live="polite"></div>
+          </div>
+        `;
+      }
+
       results.innerHTML = `
         <div class="vas-found-head">
           <div class="vas-found-badge">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            Application Found
+            Application Details
           </div>
           <div class="vas-status-pill ${pillClass}">${statusLabel}</div>
         </div>
@@ -1086,285 +1225,451 @@
         ${extraHTML}
 
         <p class="vas-found-note">${record.note}</p>
+        ${permitHTML}
       `;
-      results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /* ── Business permit download ──
+       Server mode: the permit file comes from GET /api/applications/{controlNo}/permit.
+       Demo mode: the official permit format is not available yet, so a clearly
+       marked placeholder PDF is made so the flow can be tried end to end. */
+    function vasPermitMsg(msg) { const el = document.getElementById('vasPermitMsg'); if (el) el.textContent = msg || ''; }
+
+    function vasSaveBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    }
+
+    function vasPlaceholderPermit(record) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [215.9, 330.2] });
+      const PW = 215.9;
+      doc.setTextColor(13, 31, 78); doc.setFont('helvetica', 'bold'); doc.setFontSize(20);
+      doc.text('BUSINESS PERMIT', PW / 2, 45, { align: 'center' });
+      doc.setFontSize(10); doc.setFont('helvetica', 'normal');
+      doc.text('City Government of Davao - Business Bureau', PW / 2, 53, { align: 'center' });
+      doc.setLineWidth(0.4); doc.line(20, 60, PW - 20, 60);
+      const rows = [['Control No.', record.controlNo], ['Business Name', record.business], ['Applicant', record.applicant],
+                    ['Application Type', record.type], ['Date Submitted', record.submitted]];
+      doc.setFontSize(10);
+      rows.forEach(function (r, i) {
+        const y = 75 + i * 11;
+        doc.setFont('helvetica', 'bold'); doc.text(r[0] + ':', 25, y);
+        doc.setFont('helvetica', 'normal'); doc.text(String(r[1] || '-'), 70, y);
+      });
+      doc.setTextColor(200, 200, 200); doc.setFont('helvetica', 'bold'); doc.setFontSize(34);
+      doc.text('SAMPLE', PW / 2, 190, { align: 'center', angle: 30 });
+      doc.setFontSize(16); doc.text('FORMAT NOT YET AVAILABLE', PW / 2, 205, { align: 'center', angle: 30 });
+      doc.setTextColor(110, 110, 110); doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+      doc.text(doc.splitTextToSize('Placeholder only. The official Business Permit format has not been provided yet. This file is generated so the download flow can be tested.', PW - 50), 25, 290);
+      return doc.output('blob');
+    }
+
+    function vasDownloadPermit(controlNo) {
+      const record = vasFind(controlNo);
+      if (!record) return;
+      const btn = document.getElementById('vasPermitBtn'), label = btn && btn.querySelector('span');
+      const busy = function (on) { if (btn) { btn.disabled = on; label.textContent = on ? 'Preparing…' : 'Download Business Permit'; } };
+      vasPermitMsg('');
+      busy(true);
+      BBApps.getPermit(controlNo).then(function (file) {
+        let blob = file && file.blob, name = (file && file.filename) || ('Business_Permit_' + controlNo + '.pdf');
+        if (!blob) {                                    // demo mode: no permit format yet
+          if (!window.jspdf) throw new Error('pdf');
+          blob = vasPlaceholderPermit(record);
+        }
+        vasSaveBlob(blob, name);
+      }).catch(function (e) {
+        vasPermitMsg(e && (e.status === 404 || e.status === 409)
+          ? 'Your permit file is not available for download yet. Please try again later or visit the Business Bureau.'
+          : 'We couldn’t download your permit. Please check your connection and try again.');
+      }).then(function () { busy(false); });
+    }
+
+    /* ── Remark replies: Submit Document 1 / 2 / 3 ──
+       Each button picks one file (JPG, JPEG or PNG, max 10 MB) and sends it to the
+       Business Bureau. Demo mode remembers the file name only; server mode posts
+       the file to POST /api/applications/{controlNo}/documents (see contract). */
+    const VAS_DOC_EXT = ['jpg', 'jpeg', 'png'];
+    const VAS_DOC_MAX = 10 * 1024 * 1024;
+
+    function vasSlotEl(controlNo, n) {
+      return document.querySelector('#vasRemarkCard .vas-slot[data-slot="' + n + '"]');
+    }
+    function vasSlotShow(controlNo, n, state, msg) {
+      const slot = vasSlotEl(controlNo, n); if (!slot) return;
+      const btn = slot.querySelector('button'), label = slot.querySelector('.vas-slot-label'), st = slot.querySelector('.vas-slot-status');
+      slot.classList.toggle('is-done', state === 'done');
+      slot.classList.toggle('is-error', state === 'error');
+      btn.disabled = (state === 'sending');
+      label.textContent = state === 'sending' ? 'Sending…' : (state === 'done' ? 'Document ' + n + ' submitted' : 'Submit Document ' + n);
+      st.setAttribute('role', state === 'error' ? 'alert' : 'status');
+      st.textContent = msg || '';
+    }
+    function vasRestoreSlots(rec) {
+      (rec.submittedDocs || []).forEach(function (d) {
+        vasSlotShow(rec.controlNo, d.slot, 'done', d.name + ' — click to replace');
+      });
+    }
+    /* Is it really a JPEG or PNG? (a PDF renamed to .jpg is rejected) */
+    function vasIsImage(file) {
+      return file.slice(0, 8).arrayBuffer().then(function (buf) {
+        const b = new Uint8Array(buf);
+        return (b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) ||
+               (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47 && b[4] === 0x0D && b[5] === 0x0A && b[6] === 0x1A && b[7] === 0x0A);
+      }).catch(function () { return true; });
+    }
+    function vasPickDoc(controlNo, n) {
+      const slot = vasSlotEl(controlNo, n); if (!slot) return;
+      const input = slot.querySelector('input[type="file"]'); input.value = ''; input.click();
+    }
+    function vasSendDoc(controlNo, n, input) {
+      const file = input.files && input.files[0]; if (!file) return;
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (VAS_DOC_EXT.indexOf(ext) === -1) { input.value = ''; return vasSlotShow(controlNo, n, 'error', 'Only JPG, JPEG or PNG files are accepted.'); }
+      if (file.size > VAS_DOC_MAX) { input.value = ''; return vasSlotShow(controlNo, n, 'error', 'This file is larger than 10 MB. Please choose a smaller one.'); }
+      vasSlotShow(controlNo, n, 'sending', file.name);
+      vasIsImage(file).then(function (ok) {
+        if (!ok) { input.value = ''; throw { notImage: true }; }
+        return BBApps.submitDocument(controlNo, n, file);
+      }).then(function (saved) {
+        const rec = vasFind(controlNo);
+        if (rec) {
+          rec.submittedDocs = (rec.submittedDocs || []).filter(function (d) { return d.slot !== n; }).concat([{ slot: n, name: saved.name || file.name }]);
+        }
+        vasSlotShow(controlNo, n, 'done', (saved.name || file.name) + ' — click to replace');
+      }).catch(function (e) {
+        vasSlotShow(controlNo, n, 'error', e && e.notImage
+          ? 'This file is not a valid JPG, JPEG or PNG image.'
+          : 'We couldn’t send this file. Please check your connection and try again.');
+      });
     }
 
     /* ── Printable document downloads (Forwarded / preassessed stage) ──
        Generates a simple summary PDF from the demo record — NOT a
        pixel-perfect reproduction of the official Annex 1 form. Once real
        submitted data is available, these should pull from that instead. ── */
-    function vasPdfHeader(doc, title, record) {
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(14);
-      doc.setTextColor(13, 31, 78);
-      doc.text('Business Bureau - City of Davao', 15, 18);
-      doc.setFontSize(11);
-      doc.text(title, 15, 26);
-
-      doc.setDrawColor(226, 229, 239);
-      doc.line(15, 30, 195, 30);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
-      doc.setTextColor(74, 85, 104);
-      doc.text(`Control No.: ${record.controlNo}`, 15, 38);
-      doc.text(`Applicant: ${record.applicant}`, 15, 44);
-      doc.text(`Business Name: ${record.business}`, 15, 50);
-      doc.text(`Application Type: ${record.type}`, 15, 56);
-      doc.text(`Date Submitted: ${record.submitted}`, 15, 62);
-      if (record.address) doc.text(`Business Address: ${record.address}`, 15, 68);
-      return record.address ? 78 : 72;
+    const vasLazyScripts = {};
+    function vasLoadScript(src, isLoaded) {
+      if (isLoaded()) return Promise.resolve();
+      if (!vasLazyScripts[src]) {
+        vasLazyScripts[src] = new Promise(function (res, rej) {
+          const s = document.createElement('script');
+          s.src = src; s.onload = res;
+          s.onerror = function () { delete vasLazyScripts[src]; rej(new Error('load ' + src)); };
+          document.head.appendChild(s);
+        });
+      }
+      return vasLazyScripts[src];
+    }
+    function vasDlMessage(msg) {
+      let el = document.getElementById('vasDlMsg');
+      if (!el) {
+        const row = document.querySelector('.vas-downloads-row'); if (!row) return;
+        el = document.createElement('div'); el.id = 'vasDlMsg'; el.setAttribute('role', 'alert');
+        el.style.cssText = 'margin-top:10px;font:600 0.82rem "Source Sans 3",sans-serif;color:#c0392b;';
+        row.insertAdjacentElement('afterend', el);
+      }
+      el.textContent = msg;
     }
 
+    /* ── Unified Application Form copy for the Regulatory Offices ──
+       One PDF: the official Annex 1 filled in from the application on file.
+       When more than two lines of business were filed, a second page (the
+       Line of Business sheet) lists all of them with their capital.
+       pdf-logos.js and annex1-pdf.js load only when the button is used. */
     function vasDownloadUAF(controlNo) {
-      const record = VAS_DEMO_RECORDS[controlNo];
-      if (!record || !window.jspdf) return;
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF();
-
-      const y = vasPdfHeader(doc, 'Unified Application Form (Annex 1) - Summary', record);
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10);
-      doc.setTextColor(13, 31, 78);
-      doc.text('A. Business Information', 15, y);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
-      doc.setTextColor(74, 85, 104);
-      doc.text(`Business Name: ${record.business}`, 15, y + 8);
-      doc.text(`Owner/Applicant: ${record.applicant}`, 15, y + 14);
-      doc.text(`Business Address: ${record.address || '-'}`, 15, y + 20);
-      doc.text(`Application Type: ${record.type}`, 15, y + 26);
-
-      doc.setFontSize(8);
-      doc.setTextColor(150, 150, 150);
-      doc.text('This is a system-generated summary for pre-assessment reference. It is not a substitute for the official Annex 1 form.', 15, 285);
-
-      doc.save(`Unified_Application_Form_${record.controlNo}.pdf`);
-    }
-
-    function vasDownloadLOB(controlNo) {
-      const record = VAS_DEMO_RECORDS[controlNo];
-      if (!record || !window.jspdf) return;
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF();
-
-      let y = vasPdfHeader(doc, 'B. Line of Business - Summary', record);
-
-      const rows = record.lineOfBusiness || [];
-
-      // Table geometry
-      const ML = 15, MR = 195;
-      const colX  = [ML, 65, 100, 145, 165, MR];       // column boundaries
-      const heads = ['Line of Business (Code)', 'PSIC (If Available)', 'Products/Services', 'No. of Units', "Last Year's Gross Sales/Receipts"];
-
-      doc.setFontSize(7.8);
-
-      const drawHeaderRow = (yy) => {
-        doc.setFont('helvetica', 'bold');
-        doc.setTextColor(13, 31, 78);
-        doc.setFillColor(210, 210, 210);
-        doc.setDrawColor(0, 0, 0);
-        doc.setLineWidth(0.25);
-        doc.rect(ML, yy, MR - ML, 10, 'FD');
-        for (let i = 0; i < colX.length - 1; i++) {
-          if (i > 0) doc.line(colX[i], yy, colX[i], yy + 10);
-          const lines = doc.splitTextToSize(heads[i], colX[i + 1] - colX[i] - 4);
-          doc.text(lines, colX[i] + 2, yy + 4);
-        }
-        return yy + 10;
-      };
-
-      y = drawHeaderRow(y);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(40, 40, 40);
-
-      if (rows.length === 0) {
-        doc.setDrawColor(0, 0, 0);
-        doc.setLineWidth(0.25);
-        doc.rect(ML, y, MR - ML, 10);
-        doc.text('No line of business details on file.', ML + 2, y + 6);
-        y += 10;
-      } else {
-        rows.forEach(row => {
-          const cellText = [
-            row.lobCode || 'Pending - to be assigned by Business Bureau',
-            row.psic || 'N/A',
-            row.products || '-',
-            row.units || '-',
-            row.grossSales || '-'
-          ];
-          const wrapped = cellText.map((txt, i) => doc.splitTextToSize(txt, colX[i + 1] - colX[i] - 4));
-          const rowH = Math.max(10, ...wrapped.map(w => w.length * 4.2 + 4));
-
-          // Page-break check
-          if (y + rowH > 275) {
-            doc.addPage();
-            y = 20;
-            y = drawHeaderRow(y);
-            doc.setFont('helvetica', 'normal');
-            doc.setTextColor(40, 40, 40);
-          }
-
-          doc.setDrawColor(0, 0, 0);
-          doc.setLineWidth(0.25);
-          doc.rect(ML, y, MR - ML, rowH);
-          for (let i = 0; i < colX.length - 1; i++) {
-            if (i > 0) doc.line(colX[i], y, colX[i], y + rowH);
-            doc.text(wrapped[i], colX[i] + 2, y + 5);
-          }
-          y += rowH;
+      const record = vasFind(controlNo);
+      if (!record) return;
+      if (!window.jspdf) { vasDlMessage('The PDF tool could not be loaded. Please check your connection and try again.'); return; }
+      if (!record.uaf) { vasDlMessage('The application form details are not available yet. Please try again later or ask the Business Bureau.'); return; }
+      Promise.all([
+        vasLoadScript('pdf-logos.js', function () { return typeof LOGO_ARTA !== 'undefined'; }),
+        vasLoadScript('annex1-pdf.js', function () { return typeof buildAnnex1PDF === 'function'; })
+      ]).then(function () {
+        const data = Object.assign({}, record.uaf, {
+          lineOfBusiness: record.lineOfBusiness || [],
+          controlNo: record.controlNo,
+          dateReceipt: record.submitted
         });
-      }
+        const out = buildAnnex1PDF(data);
+        out.doc.save('Unified_Application_Form_' + record.controlNo + '.pdf');
+        const m = document.getElementById('vasDlMsg'); if (m) m.textContent = '';
+      }).catch(function () {
+        vasDlMessage('We could not prepare the application form. Please check your connection and try again.');
+      });
+    }
 
-      doc.setFontSize(7.5);
-      doc.setTextColor(120, 120, 120);
-      doc.text('"Line of Business (Code)" and "Philippine Standard Industrial Code (PSIC)" are assigned by the Business Bureau representative during review.', ML, y + 8);
-      y += 16;
+    /* ============================================================
+       APPLICATION HISTORY
+       The list belongs to the signed-in Google account. In server mode it
+       comes from GET /api/applications; in demo mode it is the applications
+       submitted in this browser plus the sample records above.
+    ============================================================ */
+    let vasRecords = [];            // normalized records for the signed-in user
+    let vasLastOpened = null;       // control number to refocus on "Back"
 
-      // ── Second table: Business Activity / Capital (as declared by the applicant) ──
-      if (y > 250) { doc.addPage(); y = 20; }
+    function vasFind(controlNo) {
+      return vasRecords.find(function (r) { return r.controlNo === controlNo; });
+    }
 
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10);
-      doc.setTextColor(13, 31, 78);
-      doc.text('Declared Business Activity and Capital', ML, y);
-      y += 6;
+    /* Control numbers look like BNP0710260001 → type code + MMDDYY + 4 digits */
+    function vasDateOf(rec) {
+      if (rec.submittedAt) { const d = new Date(rec.submittedAt); if (!isNaN(d)) return d; }
+      const m = /^[A-Z]{3}(\d{2})(\d{2})(\d{2})/.exec(rec.controlNo || '');
+      if (m) return new Date(2000 + (+m[3]), (+m[1]) - 1, +m[2]);
+      const d = new Date(rec.submitted); return isNaN(d) ? new Date(0) : d;
+    }
+    function vasFormatDate(d) {
+      return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+    function vasTypeOf(rec) {
+      if (rec.type) return rec.type;
+      if (/^OCP/.test(rec.controlNo)) return 'Occupational Permit (Online)';
+      return /^RNP/.test(rec.controlNo) ? 'Renewal of Business Permit (Online)' : 'New Business Permit (Online)';
+    }
+    function vasEsc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
 
-      const colX2 = [ML, 145, MR];
-      const heads2 = ['Business Activity', 'Capital'];
+    function vasNormalize(rec, user) {
+      const d = vasDateOf(rec);
+      return Object.assign({}, rec, {
+        type: vasTypeOf(rec),
+        submittedDate: d,
+        submitted: vasFormatDate(d),
+        applicant: user ? (user.firstName + ' ' + user.lastName).trim() : (rec.applicant || ''),
+        business: rec.business || '—',
+        submittedDocs: rec.submittedDocs || (window.BBApps && BBApps.demoDocs ? BBApps.demoDocs(rec.controlNo) : []),
+        note: rec.note || 'Your application has been received and is in queue for review by the Business Bureau.'
+      });
+    }
 
-      const drawHeaderRow2 = (yy) => {
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8.5);
-        doc.setTextColor(13, 31, 78);
-        doc.setFillColor(210, 210, 210);
-        doc.setDrawColor(0, 0, 0);
-        doc.setLineWidth(0.25);
-        doc.rect(ML, yy, MR - ML, 8, 'FD');
-        for (let i = 0; i < colX2.length - 1; i++) {
-          if (i > 0) doc.line(colX2[i], yy, colX2[i], yy + 8);
-          doc.text(heads2[i], colX2[i] + 2, yy + 5.5);
-        }
-        return yy + 8;
+    function vasLoadRecords() {
+      const user = (window.BBAuth && BBAuth.getSession()) ? BBAuth.getSession().user : null;
+      const demo = !(window.BBAuth && BBAuth.config.mode === 'server');
+      const mine = (window.BBApps ? BBApps.list() : Promise.resolve([]));
+      return mine.then(function (list) {
+        // Sample records only in demo mode, so the statuses can be previewed.
+        const samples = demo ? Object.keys(VAS_DEMO_RECORDS).map(function (k) { return VAS_DEMO_RECORDS[k]; }) : [];
+        const seen = {};
+        return list.concat(samples)
+          .filter(function (r) { if (seen[r.controlNo]) return false; seen[r.controlNo] = true; return true; })
+          .map(function (r) { return vasNormalize(r, user); })
+          .sort(function (a, b) { return b.submittedDate - a.submittedDate || (b.controlNo > a.controlNo ? 1 : -1); });
+      });
+    }
+
+    function vasStatusClass(r) { return r.status === 'remark' ? 'vas-status-remark' : 'vas-status-' + r.status; }
+
+    /* ── View settings: filter, sort and page size (remembered for this tab) ── */
+    const VAS_STATUS_ORDER = { remark: 0, payment_needed: 1, under_review: 2, permit_ready: 3 };
+    const VAS_PREF_KEY = 'bbStatusView';
+    let vasView = { status: 'all', type: 'all', sort: 'newest', size: '10', page: 1 };
+    let vasToolbarReady = false;
+
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(VAS_PREF_KEY));
+      if (saved) vasView = Object.assign(vasView, saved, { page: 1 });
+    } catch (e) {}
+    function vasSavePrefs() { try { sessionStorage.setItem(VAS_PREF_KEY, JSON.stringify(vasView)); } catch (e) {} }
+
+    function vasTypeKey(r) {
+      if (/^OCP/.test(r.controlNo) || /occupational/i.test(r.type)) return 'occupational';
+      return (/^RNP/.test(r.controlNo) || /renewal/i.test(r.type)) ? 'renewal' : 'new';
+    }
+
+    function vasVisible() {
+      const list = vasRecords.filter(function (r) {
+        return (vasView.status === 'all' || r.status === vasView.status) &&
+               (vasView.type === 'all' || vasTypeKey(r) === vasView.type);
+      });
+      const byDate = function (a, b) { return b.submittedDate - a.submittedDate || (b.controlNo > a.controlNo ? 1 : -1); };
+      if (vasView.sort === 'oldest') list.sort(function (a, b) { return -byDate(a, b); });
+      else if (vasView.sort === 'status') list.sort(function (a, b) { return (VAS_STATUS_ORDER[a.status] - VAS_STATUS_ORDER[b.status]) || byDate(a, b); });
+      else list.sort(byDate);
+      return list;
+    }
+
+    function vasBuildToolbar() {
+      const count = function (fn) { return vasRecords.filter(fn).length; };
+      const statusSel = document.getElementById('vasFilterStatus');
+      statusSel.innerHTML = '<option value="all">All statuses (' + vasRecords.length + ')</option>' +
+        Object.keys(VAS_STATUS_ORDER).map(function (k) {
+          return '<option value="' + k + '">' + vasEsc(k === 'remark' ? 'Remarks' : VAS_STATUS_LABELS[k]) + ' (' + count(function (r) { return r.status === k; }) + ')</option>';
+        }).join('');
+      const typeSel = document.getElementById('vasFilterType');
+      typeSel.innerHTML = '<option value="all">All types</option>' +
+        '<option value="new">New permit (' + count(function (r) { return vasTypeKey(r) === 'new'; }) + ')</option>' +
+        '<option value="renewal">Renewal (' + count(function (r) { return vasTypeKey(r) === 'renewal'; }) + ')</option>' +
+        '<option value="occupational">Occupational (' + count(function (r) { return vasTypeKey(r) === 'occupational'; }) + ')</option>';
+      vasToolbarReady = true;
+    }
+
+    function vasSyncToolbar() {
+      document.getElementById('vasFilterStatus').value = vasView.status;
+      document.getElementById('vasFilterType').value = vasView.type;
+      document.getElementById('vasSort').value = vasView.sort;
+      document.getElementById('vasPageSize').value = vasView.size;
+      document.getElementById('vasClear').disabled = (vasView.status === 'all' && vasView.type === 'all');   // always shown; clickable only while a filter is on
+    }
+
+    function vasSetView(key, value) {
+      vasView[key] = value;
+      if (key !== 'page') vasView.page = 1;
+      vasSavePrefs();
+      vasRenderHistory();
+    }
+    function vasClearFilters() {
+      vasView.status = 'all'; vasView.type = 'all'; vasView.page = 1;
+      vasSavePrefs(); vasRenderHistory();
+      document.getElementById('vasFilterStatus').focus();
+    }
+    function vasGoToPage(n) {
+      vasView.page = n; vasRenderHistory();
+      const title = document.getElementById('vasHistoryTitle');
+      title.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      title.focus({ preventScroll: true });
+    }
+
+    function vasPagerHtml(page, pages) {
+      const btn = function (label, n, opts) {
+        opts = opts || {};
+        return '<button type="button" class="vas-page-btn"' + (opts.current ? ' aria-current="page"' : '') +
+               (opts.disabled ? ' disabled' : '') + (opts.aria ? ' aria-label="' + opts.aria + '"' : '') +
+               (opts.disabled || opts.current ? '' : ' onclick="vasGoToPage(' + n + ')"') + '>' + label + '</button>';
       };
+      let html = btn('‹ Prev', page - 1, { disabled: page === 1, aria: 'Previous page' });
+      let last = 0;
+      for (let n = 1; n <= pages; n++) {
+        if (n === 1 || n === pages || Math.abs(n - page) <= 1) {
+          if (last && n - last > 1) html += '<span class="vas-page-gap" aria-hidden="true">…</span>';
+          html += btn(String(n), n, { current: n === page, aria: 'Page ' + n });
+          last = n;
+        }
+      }
+      return html + btn('Next ›', page + 1, { disabled: page === pages, aria: 'Next page' });
+    }
 
-      y = drawHeaderRow2(y);
+    function vasRenderHistory() {
+      const body = document.getElementById('vasHistoryBody');
+      const sub = document.getElementById('vasHistorySub');
+      const toolbar = document.getElementById('vasToolbar');
+      const pager = document.getElementById('vasPager');
+      body.setAttribute('aria-busy', 'false');
 
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.5);
-      doc.setTextColor(40, 40, 40);
+      if (!vasRecords.length) {                       // nothing at all yet
+        toolbar.hidden = true; pager.hidden = true; sub.textContent = '';
+        body.innerHTML = `<div class="vas-history-state">
+          <h3>No applications yet</h3>
+          <p>Applications you submit online will appear here, so you can follow each one from review to permit.</p>
+          <div class="vas-state-actions">
+            <a class="vas-state-btn primary" href="pre-assessment.html">Apply for a New Business Permit</a>
+            <a class="vas-state-btn" href="renewal.html">Renew a Business Permit</a>
+          </div></div>`;
+        return;
+      }
 
-      if (rows.length === 0) {
-        doc.setDrawColor(0, 0, 0);
-        doc.setLineWidth(0.25);
-        doc.rect(ML, y, MR - ML, 9);
-        doc.text('No business activity details on file.', ML + 2, y + 6);
-        y += 9;
+      if (!vasToolbarReady) vasBuildToolbar();
+      toolbar.hidden = false;
+      vasSyncToolbar();
+
+      const all = vasVisible();
+      const size = vasView.size === 'all' ? Math.max(all.length, 1) : parseInt(vasView.size, 10);
+      const pages = Math.max(1, Math.ceil(all.length / size));
+      if (vasView.page > pages) vasView.page = pages;
+      const start = (vasView.page - 1) * size;
+      const shown = all.slice(start, start + size);
+
+      if (!all.length) {                              // filters match nothing
+        sub.textContent = '0 of ' + vasRecords.length + ' applications match';
+        pager.hidden = true;
+        body.innerHTML = `<div class="vas-history-state">
+          <h3>No applications match these filters</h3>
+          <p>Try a different status or application type.</p>
+          <div class="vas-state-actions"><button type="button" class="vas-state-btn primary" onclick="vasClearFilters()">Clear filters</button></div></div>`;
+        return;
+      }
+
+      const filtered = all.length !== vasRecords.length;
+      sub.textContent = (all.length > shown.length || vasView.page > 1)
+        ? 'Showing ' + (start + 1) + '–' + (start + shown.length) + ' of ' + all.length + (filtered ? ' matching' : '') + ' applications'
+        : (filtered ? all.length + ' of ' + vasRecords.length + ' applications match' : all.length + (all.length === 1 ? ' application' : ' applications'));
+
+      body.innerHTML = '<ul class="vas-app-list">' + shown.map(function (r) {
+        const label = VAS_STATUS_LABELS[r.status] || r.status;
+        return `<li><button type="button" class="vas-app-card vas-edge-${r.status}" data-cn="${vasEsc(r.controlNo)}" onclick="vasOpen(this.dataset.cn)"
+                   aria-label="${vasEsc(r.type)}, control number ${vasEsc(r.controlNo)}, applied ${vasEsc(r.submitted)}, status ${vasEsc(label)}. View details">
+            <div class="vas-app-main">
+              <div class="vas-app-type">${vasEsc(r.type)}</div>
+              <div class="vas-app-meta">
+                <span><em>Control No.</em><strong>${vasEsc(r.controlNo)}</strong></span>
+                <span><em>Date of Application</em><strong>${vasEsc(r.submitted)}</strong></span>
+              </div>
+            </div>
+            <div class="vas-app-status"><div class="vas-status-pill ${vasStatusClass(r)}">${vasEsc(label)}</div></div>
+            <svg class="vas-app-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button></li>`;
+      }).join('') + '</ul>';
+
+      if (pages > 1) { pager.hidden = false; pager.innerHTML = vasPagerHtml(vasView.page, pages); }
+      else { pager.hidden = true; pager.innerHTML = ''; }
+    }
+
+    function vasRenderError() {
+      const body = document.getElementById('vasHistoryBody');
+      body.setAttribute('aria-busy', 'false');
+      body.innerHTML = `<div class="vas-history-state" role="alert">
+        <h3>We couldn’t load your applications</h3>
+        <p>Please check your connection and try again.</p>
+        <div class="vas-state-actions"><button type="button" class="vas-state-btn primary" onclick="vasInit()">Try again</button></div></div>`;
+    }
+
+    function vasOpen(controlNo) {
+      const rec = vasFind(controlNo);
+      if (!rec) return;
+      vasLastOpened = controlNo;
+      vasRenderFound(rec);
+      vasRestoreSlots(rec);
+      document.getElementById('vasHistoryView').hidden = true;
+      document.getElementById('vasDetailView').hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('vasResults').focus({ preventScroll: true });
+    }
+
+    function vasShowHistory() {
+      document.getElementById('vasDetailView').hidden = true;
+      document.getElementById('vasHistoryView').hidden = false;
+      const card = vasLastOpened && document.querySelector('.vas-app-card[data-cn="' + vasLastOpened + '"]');
+      if (card) card.focus();
+    }
+
+    function vasInit() {
+      const body = document.getElementById('vasHistoryBody');
+      body.setAttribute('aria-busy', 'true');
+      body.innerHTML = '<div class="vas-history-state"><p>Loading your applications…</p></div>';
+      vasLoadRecords().then(function (recs) { vasRecords = recs; vasToolbarReady = false; vasRenderHistory(); })
+                      .catch(function () { vasRenderError(); });
+    }
+
+    /* The history belongs to a Google account, so ask for sign-in first. */
+    document.addEventListener('DOMContentLoaded', function () {   // after auth.js / applications.js have loaded
+      if (window.BBAuth) {
+        BBAuth.guardPage('status', { reason: 'Sign in with your Google account to see your applications.' })
+              .then(function () { if (BBAuth.isSignedIn() || !BBAuth.isGated('status')) vasInit(); });
       } else {
-        rows.forEach(row => {
-          const cellText2 = [row.category || '-', row.capital ? `PHP ${row.capital}` : '-'];
-          const wrapped2 = cellText2.map((txt, i) => doc.splitTextToSize(txt, colX2[i + 1] - colX2[i] - 4));
-          const rowH2 = Math.max(9, ...wrapped2.map(w => w.length * 4.2 + 4));
-
-          if (y + rowH2 > 275) {
-            doc.addPage();
-            y = 20;
-            y = drawHeaderRow2(y);
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(8.5);
-            doc.setTextColor(40, 40, 40);
-          }
-
-          doc.setDrawColor(0, 0, 0);
-          doc.setLineWidth(0.25);
-          doc.rect(ML, y, MR - ML, rowH2);
-          for (let i = 0; i < colX2.length - 1; i++) {
-            if (i > 0) doc.line(colX2[i], y, colX2[i], y + rowH2);
-            doc.text(wrapped2[i], colX2[i] + 2, y + 5);
-          }
-          y += rowH2;
-        });
+        vasInit();   // sign-in files missing: the server must still protect the data
       }
-
-      doc.setFontSize(8);
-      doc.setTextColor(150, 150, 150);
-      doc.text('This is a system-generated summary for pre-assessment reference. It is not a substitute for the official Annex 1 form.', 15, 285);
-
-      doc.save(`Line_of_Business_${record.controlNo}.pdf`);
-    }
-
-    function vasRenderNotFound(query) {
-      const results = document.getElementById('vasResults');
-      results.classList.add('vas-has-content');
-      results.innerHTML = `
-        <div class="vas-results-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <line x1="12" y1="16" x2="12" y2="12"/>
-            <line x1="12" y1="8" x2="12.01" y2="8"/>
-          </svg>
-        </div>
-        <h3>No Matching Application Found</h3>
-        <p>We couldn't verify an application matching "<strong>${query.replace(/</g, '&lt;')}</strong>" with the email or mobile number provided. Please double-check both fields and try again, or contact the Business Bureau directly for assistance.</p>
-      `;
-      results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    function vasHandleSearch(event) {
-      event.preventDefault();
-
-      const input = document.getElementById('vasSearchInput');
-      const verifyInput = document.getElementById('vasVerifyInput');
-      const errorBox = document.getElementById('vasSearchError');
-      const results = document.getElementById('vasResults');
-      const query = input.value.trim();
-      const verify = verifyInput.value.trim().toLowerCase();
-
-      if (!query || !verify) {
-        errorBox.style.display = 'block';
-        results.classList.remove('vas-has-content');
-        results.innerHTML = `
-          <div class="vas-results-empty">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 12px;">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-            </svg>
-            <p>Your application status will appear here once you search.</p>
-          </div>
-        `;
-        return false;
-      }
-      errorBox.style.display = 'none';
-
-      // Placeholder lookup — no backend/database is connected yet.
-      // Searching one of the demo control numbers below (with its matching email/mobile)
-      // shows what each status looks like. A control number match alone is NOT enough —
-      // the email or mobile number must also match, so a control number by itself can't
-      // be used to view someone else's application.
-      const record = VAS_DEMO_RECORDS[query.toUpperCase()];
-      const verifyMatches = record && (
-        verify === (record.email || '').toLowerCase() ||
-        vasNormalizePhone(verify) === vasNormalizePhone(record.phone || '')
-      );
-
-      if (record && verifyMatches) {
-        vasRenderFound(record);
-      } else {
-        vasRenderNotFound(query);
-      }
-      return false;
-    }
-
-    function vasNormalizePhone(phone) {
-      return phone.replace(/[\s()+-]/g, '');
-    }
+    });
   </script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="auth-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="applications.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
