@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Renew your Business Permit online – Business Bureau, City Government of Davao. Update your business details, line of business, and upload renewal requirements."/>
+  <meta property="og:title" content="Renewal of Business Permit – Business Bureau, City of Davao"/>
+  <meta property="og:description" content="Renew your Davao City Business Permit online through the Business Bureau."/>
+  <meta property="og:image" content="Images/business bureau logo.png"/>
+  <link rel="canonical" href="renewal.html"/>
+  <meta property="og:type" content="website"/>
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="Images/business bureau logo.png" sizes="96x96"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="shortcut icon" href="favicon.ico"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="Images/business bureau logo.png"/>
+  <link rel="manifest" href="site.webmanifest"/>
+  <title>Renewal of Business Permit – Business Bureau, City of Davao</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+
+  <!-- Page + permit-flow styles (shared with renewal.html) -->
+  <link rel="stylesheet" href="permit-flow.css"/>
+</head>
+
+
+<body>
+
+  <!-- ============================================================
+    HEADER / NAV
+  ============================================================ -->
+  <header>
+    <div class="nav-inner">
+      <a href="business-bureau.html" class="logo-link">
+        <img src="Images/business bureau logo.png" class="logo-seal" alt="Business Bureau Official Logo">
+        <div class="logo-text">
+          <span>BUSINESS</span>
+          <span>BUREAU</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="business-bureau.html">Home</a></li>
+        <li><a href="citizens-charter.html">Citizen's Charter</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <a href="business-bureau.html"  class="mobile-link">Home</a>
+      <a href="citizens-charter.html" class="mobile-link">Citizen's Charter</a>
+      <a href="about.html"            class="mobile-link">About</a>
+      <a href="contact.html"          class="mobile-link">Contact</a>
+      <div class="mobile-settings">
+        <div class="mobile-settings-label">Settings</div>
+        <div class="mobile-settings-row mobile-settings-row--disabled">
+          <span class="mobile-settings-text">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            Admin Mode <span class="mobile-soon-badge">Soon</span>
+          </span>
+          <button class="settings-toggle settings-toggle--disabled" role="switch" aria-checked="false" disabled>
+            <span class="settings-toggle-thumb"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+    PAGE HERO
+  ============================================================ -->
+  <section class="hero hero-inner">
+    <div class="hero-content">
+      <h1>Renewal of Business Permit</h1>
+    </div>
+  </section>
+
+
+
+
+  <!-- ============================================================
+    MAIN CONTENT — RENEWAL OF BUSINESS PERMIT
+    Flow: 1 Business Information → 2 Line of Business → 3 Documents → Submit
+    (No Unified Application Form is needed for renewals.)
+  ============================================================ -->
+  <main class="pa-page" id="paMain">
+
+    <!-- ══════════════════════════════════════
+         STEP 1 – Business Information
+    ══════════════════════════════════════ -->
+    <div id="rnStep1">
+
+      <div class="pa-steps" id="rnSteps">
+        <div class="pa-step active" id="rnStep1Indicator">
+          <div class="pa-step-num">1</div>
+          <span class="pa-step-label">Business Information</span>
+        </div>
+        <div class="pa-step" id="rnStep2Indicator">
+          <div class="pa-step-num">2</div>
+          <span class="pa-step-label">Line of Business</span>
+        </div>
+        <div class="pa-step" id="rnStep3Indicator">
+          <div class="pa-step-num">3</div>
+          <span class="pa-step-label">Documents</span>
+        </div>
+      </div>
+
+      <details class="pa-walkin-note" style="margin:0 0 24px; background:#fff; border:1.5px solid #e2e5ef; border-radius:10px; padding:14px 18px; font-size:0.88rem; color:#4a5568;">
+        <summary class="pa-sub-head" style="cursor:pointer; font-weight:700; outline:none;">Prefer to renew in person? View the requirements checklist</summary>
+        <div style="margin-top:10px; line-height:1.7;">
+          <p style="margin:0 0 6px;">Visit the <strong>Business Bureau Office</strong> (Ground Floor, Sangguniang Panlungsod Building) and bring:</p>
+          <ol style="margin:0; padding-left:20px;">
+            <li>List of Employees stating name and position (1 copy)</li>
+            <li>Valid Fire Safety Inspection Certificate (1 photocopy)</li>
+            <li>Special Power of Attorney, if represented — Sole Proprietorship (notarized)</li>
+            <li>Partnership Resolution, if represented — Partnership (notarized)</li>
+            <li>Board Resolution or Secretary's Certificate, if represented — other forms of ownership (notarized)</li>
+            <li>Valid ID of the representative, if newly designated (1 photocopy)</li>
+            <li>Specific requirements for your line of business (see Section C on the online form for the activity lookup)</li>
+          </ol>
+          <p style="margin:8px 0 0; font-style:italic; color:#888;">Note: requirements may vary depending on business structure and line of business. Please confirm with the Business Bureau for your specific case.</p>
+        </div>
+      </details>
+
+      <form id="rnForm" novalidate onsubmit="return false;">
+
+        <div class="pa-section-head">A. Business Identification</div>
+        <div class="pa-form-card">
+
+          <div class="pa-row">
+            <div class="pa-field w-half">
+              <label class="pa-label" for="rnBusinessId">Business ID / Mayor's Permit No. <span class="req">*</span></label>
+              <input class="pa-input" type="text" id="rnBusinessId" name="rnBusinessId" placeholder="As printed on your current permit" autocomplete="off" required>
+            </div>
+            <div class="pa-field w-half">
+              <label class="pa-label" for="rnBusinessName">Business Name <span class="req">*</span></label>
+              <input class="pa-input" type="text" id="rnBusinessName" name="rnBusinessName" required>
+            </div>
+          </div>
+
+          <div class="pa-row">
+            <div class="pa-field w-half">
+              <label class="pa-label" for="bizStructure">Type of Business <span class="req">*</span></label>
+              <select class="pa-select" id="bizStructure" name="bizStructure" required onchange="onBizStructureChange(this.value)">
+                <option value="" disabled selected>— Select type —</option>
+                <option value="sole">Sole Proprietorship</option>
+                <option value="opc">One Person Corporation (OPC)</option>
+                <option value="partnership">Partnership</option>
+                <option value="corporation">Corporation</option>
+                <option value="cooperative">Cooperative</option>
+              </select>
+            </div>
+            <div class="pa-field w-half">
+              <label class="pa-label" for="rnBusinessAddress">Business Address <span class="req">*</span></label>
+              <input class="pa-input" type="text" id="rnBusinessAddress" name="rnBusinessAddress" placeholder="House/Bldg No., Street, Barangay" required>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pa-section-head">B. Applicant</div>
+        <div class="pa-form-card">
+
+          <div class="pa-row">
+            <div class="pa-field full">
+              <div class="pa-label" id="rnOwnerLabel">Name of Owner / President / Authorized Officer <span class="req">*</span></div>
+            </div>
+          </div>
+          <div class="pa-row">
+            <div class="pa-field w-third">
+              <label class="pa-label" for="ownerSurname">Surname</label>
+              <input class="pa-input" type="text" id="ownerSurname" name="ownerSurname" required>
+            </div>
+            <div class="pa-field w-third">
+              <label class="pa-label" for="ownerGiven">Given Name</label>
+              <input class="pa-input" type="text" id="ownerGiven" name="ownerGiven" required>
+            </div>
+            <div class="pa-field w-quarter">
+              <label class="pa-label" for="ownerMiddle">Middle Name</label>
+              <input class="pa-input" type="text" id="ownerMiddle" name="ownerMiddle">
+            </div>
+            <div class="pa-field w-auto">
+              <label class="pa-label" for="ownerSuffix">Suffix</label>
+              <input class="pa-input" type="text" id="ownerSuffix" name="ownerSuffix" placeholder="Jr./Sr." style="width:80px;">
+            </div>
+          </div>
+
+          <div class="pa-divider"></div>
+
+          <div class="pa-row">
+            <div class="pa-field w-half">
+              <label class="pa-label" for="rnFiledBy">Who is filing this renewal? <span class="req">*</span></label>
+              <select class="pa-select" id="rnFiledBy" name="rnFiledBy" required onchange="onFiledByChange(this.value)">
+                <option value="" disabled selected>— Select —</option>
+                <option value="owner">The owner / president / authorized officer</option>
+                <option value="rep">A representative</option>
+                <option value="newrep">A newly designated representative</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="rnRepBlock" style="display:none;">
+            <div class="pa-row">
+              <div class="pa-field full">
+                <div class="pa-label">Name of Representative <span class="req">*</span></div>
+              </div>
+            </div>
+            <div class="pa-row">
+              <div class="pa-field w-third">
+                <label class="pa-label" for="repSurname">Surname</label>
+                <input class="pa-input" type="text" id="repSurname" name="repSurname">
+              </div>
+              <div class="pa-field w-third">
+                <label class="pa-label" for="repGiven">Given Name</label>
+                <input class="pa-input" type="text" id="repGiven" name="repGiven">
+              </div>
+              <div class="pa-field w-quarter">
+                <label class="pa-label" for="repMiddle">Middle Name</label>
+                <input class="pa-input" type="text" id="repMiddle" name="repMiddle">
+              </div>
+            </div>
+          </div>
+
+          <div class="pa-divider"></div>
+
+          <div class="pa-row">
+            <div class="pa-field w-half">
+              <label class="pa-label" for="rnMobile">Mobile No. <span class="req">*</span></label>
+              <input class="pa-input" type="tel" id="rnMobile" name="rnMobile" placeholder="e.g. 0917 123 4567" required>
+            </div>
+            <div class="pa-field w-half">
+              <label class="pa-label" for="rnEmail">Email Address <span class="req">*</span></label>
+              <input class="pa-input" type="email" id="rnEmail" name="rnEmail" placeholder="name@example.com" required>
+            </div>
+          </div>
+
+          <div class="pa-divider" style="margin-top:20px;"></div>
+
+          <div class="pa-row">
+            <div class="pa-field full">
+              <label class="pa-check-item" style="align-items:flex-start; gap:10px;">
+                <input type="checkbox" id="rnConsent" name="rnConsent" required style="margin-top:3px;">
+                <span style="font-family:'Source Sans 3',sans-serif; font-size:0.88rem; line-height:1.6; color:#4a5068;">
+                  I certify that the information provided is true and correct, and I consent to the collection and processing of my personal data for this permit renewal in accordance with the Data Privacy Act of 2012 (R.A. 10173).
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="pa-required-note" style="margin-top:16px;"><span>*</span> Required field</div>
+        </div>
+
+        <div class="pa-submit-bar">
+          <a href="business-bureau.html" class="pa-btn-back" style="text-decoration:none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Back to Home
+          </a>
+          <button type="button" class="pa-btn-submit" onclick="submitBusinessInfo()">
+            Continue
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
+      </form>
+
+      <div class="pa-privacy-banner" style="margin:28px 0 0;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>All information collected during the course of this inspection shall be handled in accordance with applicable data privacy laws and regulations, including the <strong>Data Privacy Act of 2012 (Republic Act No. 10173)</strong>. The contents of this report are intended strictly for official and internal use. They shall not be disclosed, shared, or distributed to unauthorized parties, except when required by law or relevant regulatory authorities. All reasonable and appropriate measures have been implemented to ensure the confidentiality, integrity, and security of the data collected.</span>
+      </div>
+    </div><!-- end #rnStep1 -->
+
+    <!-- ============================================================
+      ONLINE FLOW – STEP B: LINE OF BUSINESS
+    ============================================================ -->
+    <div id="paLineOfBusiness" style="display:none;">
+
+      <div class="pa-steps" id="lobSteps">
+        <div class="pa-step done" id="lobStep1Indicator">
+          <div class="pa-step-num">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="pa-step-label">Business Information</span>
+        </div>
+        <div class="pa-step active" id="lobStep2Indicator">
+          <div class="pa-step-num">2</div>
+          <span class="pa-step-label">Line of Business</span>
+        </div>
+        <div class="pa-step" id="lobStep3Indicator">
+          <div class="pa-step-num">3</div>
+          <span class="pa-step-label">Documents</span>
+        </div>
+      </div>
+
+      <div class="pa-section-head">B. Line of Business</div>
+      <div class="pa-form-card">
+        <p class="pa-note" style="margin:0 0 16px;">Search for each business activity covered by your existing permit. Selecting a result adds it below with fields for its capital, number of units, and products/services. <strong>To add another business activity, use the search bar again</strong> — you can add as many as you need.</p>
+
+        <div id="psicSearchBarAnchor"></div>
+        <div id="psicSearchBarContainer">
+          <div class="pa-field" style="margin-bottom:20px;">
+            <label class="pa-label">Search PSIC Classification and Code <span class="req">*</span></label>
+            <div class="psic-search-wrap" id="psicMainSearchWrap">
+              <svg class="psic-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="pa-input psic-search-input" id="psicMainSearchInput" placeholder="Search by keyword (English, Tagalog, or Cebuano) — e.g. &quot;retail&quot;, &quot;tindahan&quot;, &quot;konstruksyon&quot;…" autocomplete="off" oninput="onPsicSearchInput(this)">
+              <div class="psic-results" style="display:none;"></div>
+            </div>
+            <p class="pa-note" id="lobAddMoreHint" style="margin:6px 0 0; display:none;">Need to declare another business activity? Search above to add it.</p>
+          </div>
+        </div>
+
+        <div id="lobRows"></div>
+
+        <button type="button" class="pa-btn-back" id="lobAddMoreBtn" onclick="scrollToPsicSearch()" style="margin-top:16px; display:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add New Business Activity
+        </button>
+
+        <div class="pa-required-note" style="margin-top:16px;"><span>*</span> Required field</div>
+      </div>
+
+      <div id="lobNavBar" style="display:flex; justify-content:space-between; margin-top:24px;">
+        <button type="button" class="pa-btn-back" onclick="backToBusinessInfo()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+        <button type="button" class="pa-btn-submit" onclick="submitLineOfBusiness()">
+          Continue
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+
+    </div>
+
+
+
+    <!-- ============================================================
+      STEP 3: DOCUMENTS
+    ============================================================ -->
+    <div id="paAdditionalDocuments" style="display:none;">
+
+      <div class="pa-steps" id="docSteps">
+        <div class="pa-step done">
+          <div class="pa-step-num"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span class="pa-step-label">Business Information</span>
+        </div>
+        <div class="pa-step done">
+          <div class="pa-step-num"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span class="pa-step-label">Line of Business</span>
+        </div>
+        <div class="pa-step active">
+          <div class="pa-step-num">3</div>
+          <span class="pa-step-label">Documents</span>
+        </div>
+      </div>
+
+      <div class="pa-section-head">C. Renewal Documents</div>
+      <div class="pa-form-card">
+
+        <p class="pa-note" style="margin:0 0 20px;">Upload scanned copies of the following. Accepted file types: JPG, JPEG, or PNG only (max 10MB each).</p>
+
+        <div class="pa-doc-row">
+          <div class="pa-field w-half">
+            <label class="pa-doc-label">List of Employees stating Name and Position&nbsp;<span class="req">*</span></label>
+            <input type="file" class="pa-input pa-file-input" accept=".jpg,.jpeg,.png" onchange="validateDocFile(this)">
+          </div>
+          <div class="pa-field w-half">
+            <label class="pa-doc-label">Valid Fire Safety Inspection Certificate (FSIC)&nbsp;<span class="req">*</span></label>
+            <input type="file" class="pa-input pa-file-input" accept=".jpg,.jpeg,.png" onchange="validateDocFile(this)">
+          </div>
+        </div>
+
+        <div class="pa-divider" style="margin:20px 0;"></div>
+        <p class="pa-note" style="margin:0 0 16px;">The following documents are required only if applicable, based on your answers in Business Information.</p>
+
+        <div class="pa-doc-row">
+          <div class="pa-field w-half" id="doc-spa" style="display:none;">
+            <label class="pa-doc-label">Special Power of Attorney for Representative (notarized)&nbsp;<span class="req">*</span></label>
+            <input type="file" class="pa-input pa-file-input" accept=".jpg,.jpeg,.png" onchange="validateDocFile(this)">
+          </div>
+          <div class="pa-field w-half" id="doc-partres" style="display:none;">
+            <label class="pa-doc-label">Partnership Resolution for Representative (notarized)&nbsp;<span class="req">*</span></label>
+            <input type="file" class="pa-input pa-file-input" accept=".jpg,.jpeg,.png" onchange="validateDocFile(this)">
+          </div>
+        </div>
+
+        <div class="pa-doc-row">
+          <div class="pa-field w-half" id="doc-seccert" style="display:none;">
+            <label class="pa-doc-label">Board Resolution or Secretary's Certificate for Representative (notarized)&nbsp;<span class="req">*</span></label>
+            <input type="file" class="pa-input pa-file-input" accept=".jpg,.jpeg,.png" onchange="validateDocFile(this)">
+          </div>
+          <div class="pa-field w-half" id="doc-repid" style="display:none;">
+            <label class="pa-doc-label">Valid I.D. of the Newly Designated Representative&nbsp;<span class="req">*</span></label>
+            <input type="file" class="pa-input pa-file-input" accept=".jpg,.jpeg,.png" onchange="validateDocFile(this)">
+          </div>
+        </div>
+
+        <div id="otherDocumentsWrap" style="display:none;">
+          <div class="pa-divider" style="margin:20px 0;"></div>
+          <div class="pa-sub-head" style="margin:0 0 6px;">Business Activity Requirements</div>
+          <p class="pa-note" style="margin:0 0 16px;">Use these slots to upload any specific requirements for each business activity you declared in Section B, if applicable.</p>
+          <div id="otherDocumentsList"></div>
+        </div>
+
+        <div class="pa-required-note" style="margin-top:4px;"><span>*</span> Required field</div>
+      </div>
+
+      <div id="docNavBar" style="display:flex; justify-content:space-between; margin-top:24px;">
+        <button type="button" class="pa-btn-back" onclick="backToLineOfBusiness()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+        <button type="button" class="pa-btn-submit" onclick="submitAdditionalDocuments()">
+          Submit Renewal
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ============================================================
+      SUBMISSION SUCCESS
+    ============================================================ -->
+    <div class="pa-success" id="paDocSuccess" style="display:none;">
+      <div class="pa-success-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h2>Renewal Submitted</h2>
+      <p>Your online renewal application has been submitted successfully. Please keep your control number for tracking and reference.</p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:24px; justify-content:center; align-items:center; margin-top:20px; background:#fff; border:1.5px solid #e2e5ef; border-radius:12px; padding:28px; max-width:500px;">
+        <div id="docQrCode" style="width:160px; height:160px; flex-shrink:0;"></div>
+        <div style="text-align:left;">
+          <div class="pa-sub-head" style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">Control No.</div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div id="docControlNo" style="font-family:'Oswald', sans-serif; font-size:2rem; font-weight:700; color:#0d1f4e; letter-spacing:0.05em;">000000</div>
+            <button type="button" id="copyControlNoBtn" onclick="copyControlNumber()" title="Copy control number" style="background:none; border:1.5px solid #d0d4e0; border-radius:6px; padding:6px; cursor:pointer; color:#0d1f4e; display:flex;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <p style="font-size:0.8rem; color:#888; margin-top:8px; max-width:240px;">Use the QR code or search your control number to view your application status.</p>
+        </div>
+      </div>
+
+      <button type="button" class="pa-btn-submit" style="margin-top:20px;" onclick="window.location.href='view-application-status.html'">
+        View Application Status
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+
+      <a href="business-bureau.html" class="pa-sub-head" style="text-decoration:none; margin-top:20px; font-size:0.83rem; display:flex; align-items:center; gap:4px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Return to Home
+      </a>
+    </div>
+
+  </main>
+
+  <!-- ============================================================
+    FOOTER
+  ============================================================ -->
+  <footer id="contact">
+    <div class="footer-inner">
+
+      <!-- Column 1: Location -->
+      <div class="footer-col">
+        <h4>Location</h4>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+          <span>Ground Floor, Sangguniang Panlungsod Building, San Pedro Street (near Bolton Street), Poblacion District, Davao City</span>
+        </div>
+      </div>
+
+      <!-- Column 2: Contact Information -->
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+          </svg>
+          <span>(082) 241-1000 Loc 377/378</span>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          <span>busbureau@davaocity.gov.ph</span>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" fill="#b8973a" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.913 1.454 5.512 3.726 7.21V22l3.405-1.869c.909.252 1.871.388 2.869.388 5.523 0 10-4.144 10-9.259S17.523 2 12 2zm1.007 12.462l-2.548-2.718-4.976 2.718 5.474-5.808 2.61 2.718 4.913-2.718-5.473 5.808z"/>
+          </svg>
+          <a href="https://m.me/busbureaudavao" target="_blank" rel="noopener"
+             style="color:rgba(255,255,255,0.85); transition:color 0.2s;"
+             onmouseover="this.style.color='#b8973a'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">
+            Business Bureau - Davao City
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 4: Logos -->
+      <div class="footer-col footer-logos">
+        <div class="logo-grid">
+          <div class="logo-placeholder">
+            <img src="Images/city-government logo.png" alt="Logo 1" class="partner-logo">
+          </div>
+          <div class="logo-placeholder">
+            <img src="Images/life-is-here.png" alt="Logo 2" class="partner-logo">
+          </div>
+          <div class="logo-placeholder">
+            <img src="Images/dcplinado.png" alt="Logo 3" class="partner-logo">
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end .footer-inner -->
+
+    <div class="footer-bottom">
+      &copy; <span id="copyrightYear">2025</span> Business Bureau – City Government of Davao. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Settings widget -->
+  <div class="settings-wrap" id="settingsWrap">
+    <button class="settings-btn" id="settingsBtn" aria-label="Settings" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+    <div class="settings-dropdown" id="settingsDropdown" aria-hidden="true">
+      <div class="settings-label">Admin</div>
+      <div class="settings-row">
+        <span class="settings-row-text">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Enter Admin Mode
+        </span>
+        <button class="settings-toggle settings-toggle--disabled" role="switch" aria-checked="false" disabled title="Coming soon">
+          <span class="settings-toggle-thumb"></span>
+        </button>
+      </div>
+      <div class="settings-coming-soon">Admin features coming soon</div>
+    </div>
+  </div>
+
+
+
+  <script src="auth-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="applications.js"></script>
+  <script src="main.js"></script>
+  <script src="psic-data.js"></script>
+  <script src="permit-core.js"></script>
+  <script src="permit-flow.js"></script>
+
+  <script>
+
+    /* ============================================================
+       RENEWAL FLOW (page-specific)
+       1 Business Information  →  2 Line of Business  →  3 Documents
+       No Unified Application Form is needed for renewals.
+       Shared pieces (PSIC search, uploads, review, control number)
+       live in permit-flow.js and psic-data.js.
+    ============================================================ */
+    /* ── Warn if the shared files did not load ── */
+    window.addEventListener('DOMContentLoaded', function() {
+      var missing = [];
+      if (typeof PSIC_DATA === 'undefined') missing.push('psic-data.js');
+      if (typeof validateRequiredIn !== 'function') missing.push('permit-core.js');
+      if (typeof addLobActivity !== 'function') missing.push('permit-flow.js');
+      if (typeof BBAuth === 'undefined') missing.push('auth.js');
+      if (!missing.length) return;
+      var main = document.getElementById('paMain') || document.body;
+      var box = document.createElement('div');
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'margin:0 0 20px;padding:14px 16px;border:1px solid #e3b4ae;background:#fdf1ef;color:#9b2c20;border-radius:8px;font:600 0.9rem "Source Sans 3",sans-serif;line-height:1.5;';
+      box.textContent = 'Some page files did not load: ' + missing.join(', ') + '. Make sure they are in the same folder as this page, then refresh (Ctrl+F5).';
+      main.insertBefore(box, main.firstChild);
+    });
+
+    function setStepper(active) {
+      [1, 2, 3].forEach(i => {
+        const ind = document.getElementById('rnStep' + i + 'Indicator');
+        if (!ind) return;
+        ind.classList.toggle('active', i === active);
+        ind.classList.toggle('done', i < active);
+      });
+    }
+    function showOnly(id, display) {
+      ['rnStep1', 'paLineOfBusiness', 'paAdditionalDocuments', 'paDocSuccess'].forEach(s => {
+        const el = document.getElementById(s);
+        if (el) el.style.display = (s === id) ? (display || 'block') : 'none';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ── Step 1: Business Information ── */
+    function onBizStructureChange(v) {
+      const lbl = document.getElementById('rnOwnerLabel');
+      const text = (v === 'sole' || v === 'opc') ? 'Name of Owner' : 'Name of President / Authorized Officer';
+      lbl.innerHTML = text + ' <span class="req">*</span>';
+      updateDocRequirements();
+    }
+    function onFiledByChange(v) {
+      const rep = (v === 'rep' || v === 'newrep');
+      document.getElementById('rnRepBlock').style.display = rep ? 'block' : 'none';
+      ['repSurname', 'repGiven'].forEach(id => { document.getElementById(id).required = rep; });
+      updateDocRequirements();
+    }
+    function submitBusinessInfo() {
+      const stepEl = document.getElementById('rnStep1');
+      const result = validateRequiredIn(document.getElementById('rnForm'));
+      if (result !== true) {
+        showFlowError(stepEl.querySelector('.pa-submit-bar'), 'Please complete the ' + result + ' highlighted field' + (result > 1 ? 's' : '') + ' to continue.');
+        focusFirstInvalid(stepEl);
+        return;
+      }
+      showLineOfBusiness();
+    }
+    function showLineOfBusiness() {
+      setStepper(2);
+      showOnly('paLineOfBusiness');
+    }
+    function backToBusinessInfo() {
+      setStepper(1);
+      showOnly('rnStep1');
+    }
+
+    /* ── Step 2 → 3 ── */
+    function showAdditionalDocuments() {
+      setStepper(3);
+      showOnly('paAdditionalDocuments');
+      updateDocRequirements();
+    }
+    function backToLineOfBusiness() {
+      setStepper(2);
+      showOnly('paLineOfBusiness');
+    }
+
+    /* ── Step 3: show/hide conditional uploads ──
+       SPA / Partnership Resolution / Board Resolution or Secretary's
+       Certificate are required only when the renewal is filed by a
+       representative. A valid ID is required only for a newly
+       designated representative. */
+    function updateDocRequirements() {
+      const struct  = val('bizStructure');
+      const filedBy = val('rnFiledBy');
+      const represented = (filedBy === 'rep' || filedBy === 'newrep');
+      const show = (id, on) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = on ? '' : 'none';
+      };
+      show('doc-spa',     represented && struct === 'sole');
+      show('doc-partres', represented && struct === 'partnership');
+      show('doc-seccert', represented && (struct === 'opc' || struct === 'corporation' || struct === 'cooperative'));
+      show('doc-repid',   filedBy === 'newrep');
+      updateOtherDocuments();
+      equalizeDocRows();
+    }
+
+    function submitAdditionalDocuments() {
+      if (validateRequiredDocs()) openDocReview();
+    }
+
+    function openDocReview() {
+      const owner = [val('ownerSurname'), val('ownerGiven'), val('ownerMiddle'), val('ownerSuffix')].filter(Boolean).join(' ');
+      const filedBy = val('rnFiledBy');
+      const rep = [val('repSurname'), val('repGiven'), val('repMiddle')].filter(Boolean).join(' ');
+      const bizInfo = `
+        <div class="pa-sub-head" style="margin:0 0 8px;">Business Information</div>
+        <div style="padding:4px 0 12px; border-bottom:1px solid #e2e5ef;">
+          ${reviewRow('Business ID / Permit No.', escapeHtml(val('rnBusinessId')))}
+          ${reviewRow('Business Name', escapeHtml(val('rnBusinessName')))}
+          ${reviewRow('Type of Business', escapeHtml(selText('bizStructure')))}
+          ${reviewRow('Business Address', escapeHtml(val('rnBusinessAddress')))}
+          ${reviewRow(document.getElementById('rnOwnerLabel').textContent.replace('*', '').trim(), escapeHtml(owner))}
+          ${reviewRow('Filed by', escapeHtml(selText('rnFiledBy')))}
+          ${(filedBy === 'rep' || filedBy === 'newrep') ? reviewRow('Representative', escapeHtml(rep)) : ''}
+          ${reviewRow('Mobile No.', escapeHtml(val('rnMobile')))}
+          ${reviewRow('Email', escapeHtml(val('rnEmail')))}
+        </div>`;
+      document.getElementById('docReviewBody').innerHTML =
+        `<p class="pa-note" style="margin:0 0 12px;">Please review your renewal details and documents before submitting.</p>` +
+        bizInfo + buildLobReviewHtml() + buildDocsReviewHtml();
+      openReviewModal('docReviewModal');
+    }
+
+    /* ── Sign-in gate (auth.js). If the sign-in files are missing the page
+       still works; real enforcement is done by the server. ── */
+    function withSignIn(key, reason) {
+      if (typeof BBAuth === 'undefined' || !BBAuth.isGated(key)) return Promise.resolve();
+      return BBAuth.requireSignIn({ reason: reason });
+    }
+    function prefillFromAccount(emailId) {
+      if (typeof BBAuth === 'undefined') return;
+      BBAuth.onChange(function (s) {
+        var el = document.getElementById(emailId);
+        if (s && s.user && el && !el.value) el.value = s.user.email;
+      });
+    }
+
+    function confirmDocSubmit() {
+      // Re-check the session at the moment of submitting (it may have expired).
+      withSignIn('renewal', 'Your session has ended. Please sign in again to submit your renewal.').then(function () {
+        closeDocReview();
+        const controlNo = generateControlNumber('RNP');
+        if (typeof BBApps !== 'undefined') BBApps.recordSubmission({ controlNo: controlNo, type: 'Renewal of Business Permit (Online)', business: val('rnBusinessName') });
+        document.getElementById('docControlNo').textContent = controlNo;
+        renderPlaceholderQR('docQrCode', controlNo);
+        document.getElementById('rnSteps').style.display = 'none';
+        showOnly('paDocSuccess', 'flex');
+      }).catch(function () { /* user closed the sign-in dialog; stay on the review screen */ });
+    }
+
+    /* Renewals need a signed-in user: ask as soon as the page opens. */
+    if (typeof BBAuth !== 'undefined') {
+      BBAuth.guardPage('renewal', { reason: 'Sign in to renew your business permit online.' });
+      prefillFromAccount('rnEmail');
+    }
+
+  </script>
+
+  <!-- ============================================================
+    RENEWAL REVIEW MODAL
+  ============================================================ -->
+  <div id="docReviewModal" class="review-overlay" style="display:none;" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="docReviewModalTitle">
+    <div class="review-modal">
+
+      <div class="review-modal-head">
+        <div class="review-modal-title" id="docReviewModalTitle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Review Your Application
+        </div>
+        <button type="button" class="review-close-btn" onclick="closeDocReview()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="review-modal-body" id="docReviewBody">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="review-modal-foot">
+        <button type="button" class="pa-btn-back" onclick="closeDocReview()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Edit Documents
+        </button>
+        <button type="button" class="pa-btn-submit" onclick="confirmDocSubmit()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Confirm &amp; Submit
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
