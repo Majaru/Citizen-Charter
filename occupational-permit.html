@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Apply for an Occupational Permit online – Business Bureau, City Government of Davao. Fill in your personal and employment details, upload your documents, and submit your application."/>
+  <meta property="og:title" content="Occupational Permit – Business Bureau, City of Davao"/>
+  <meta property="og:description" content="Apply for a Davao City Occupational Permit online through the Business Bureau."/>
+  <meta property="og:image" content="Images/business bureau logo.png"/>
+  <link rel="canonical" href="occupational-permit.html"/>
+  <meta property="og:type" content="website"/>
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="Images/business bureau logo.png" sizes="96x96"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="shortcut icon" href="favicon.ico"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="Images/business bureau logo.png"/>
+  <link rel="manifest" href="site.webmanifest"/>
+  <title>Occupational Permit – Business Bureau, City of Davao</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+
+  <!-- Page + permit-flow styles (shared with renewal.html) -->
+  <link rel="stylesheet" href="permit-flow.css"/>
+</head>
+
+
+
+<body>
+
+  <!-- ============================================================
+    HEADER / NAV
+  ============================================================ -->
+  <header>
+    <div class="nav-inner">
+      <a href="business-bureau.html" class="logo-link">
+        <img src="Images/business bureau logo.png" class="logo-seal" alt="Business Bureau Official Logo">
+        <div class="logo-text">
+          <span>BUSINESS</span>
+          <span>BUREAU</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="business-bureau.html">Home</a></li>
+        <li><a href="citizens-charter.html">Citizen's Charter</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <a href="business-bureau.html"  class="mobile-link">Home</a>
+      <a href="citizens-charter.html" class="mobile-link">Citizen's Charter</a>
+      <a href="about.html"            class="mobile-link">About</a>
+      <a href="contact.html"          class="mobile-link">Contact</a>
+      <div class="mobile-settings">
+        <div class="mobile-settings-label">Settings</div>
+        <div class="mobile-settings-row mobile-settings-row--disabled">
+          <span class="mobile-settings-text">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            Admin Mode <span class="mobile-soon-badge">Soon</span>
+          </span>
+          <button class="settings-toggle settings-toggle--disabled" role="switch" aria-checked="false" disabled>
+            <span class="settings-toggle-thumb"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+    PAGE HERO
+  ============================================================ -->
+  <section class="hero hero-inner">
+    <div class="hero-content">
+      <h1>Occupational Permit</h1>
+    </div>
+  </section>
+
+
+
+
+
+
+  <!-- ============================================================
+    MAIN CONTENT — OCCUPATIONAL PERMIT
+    Flow: 1 Applicant Information → 2 Supporting Documents → 3 Payment → Review → Submit
+    Requirements follow the 2026 Citizen's Charter (Occupational Permit).
+  ============================================================ -->
+  <main class="pa-page" id="paMain">
+
+    <div class="pa-steps" id="opSteps">
+      <div class="pa-step active" id="opInd1"><div class="pa-step-num">1</div><span class="pa-step-label">Applicant Information</span></div>
+      <div class="pa-step" id="opInd2"><div class="pa-step-num">2</div><span class="pa-step-label">Supporting Documents</span></div>
+      <div class="pa-step" id="opInd3"><div class="pa-step-num">3</div><span class="pa-step-label">Payment</span></div>
+    </div>
+
+    <details class="pa-walkin-note op-charter">
+      <summary class="pa-sub-head">Who may apply and what you need (Citizen's Charter)</summary>
+      <div class="op-charter-body">
+        <p><strong>Who may apply.</strong> Any employee or worker who is a Filipino citizen and 18 years of age at the time of application. A foreigner may apply if he or she already has an Alien Employment Permit from the Department of Labor and Employment. Where the law allows a person below 18 to work, an Affidavit of Consent from the parent or guardian is required.</p>
+        <p><strong>Requirements.</strong></p>
+        <ol>
+          <li>Application Form (Business Bureau Office, Window 1, or the Public Assistance Desk; online applicants fill in this form)</li>
+          <li>Certificate of Employment</li>
+          <li>Official Receipt (City Treasurer's Office)</li>
+          <li>Affidavit of Consent for minors below 18, notarized by any Notary Public. For night clubs and similar places of amusement, the affidavit is also required for ages 18 to 20.</li>
+          <li>Additional for entertainers, masseurs and bar attendants: Birth Certificate (Philippine Statistics Authority), Valid ID of the parent or qualified guardian for the parent's consent with appearance, and Health ID.</li>
+        </ol>
+        <p><strong>Fee.</strong> Php 125.00 for a new or updated renewal; Php 156.25 for a late renewal (paid to the City Treasurer's Office). The permit is renewed annually on or before January 31; late renewal carries a 25% penalty.</p>
+        <p><strong>Interview.</strong> Applicants below 18, and entertainers, masseurs or bar attendants aged 18 to 20, must present themselves at the Business Bureau for an interview.</p>
+      </div>
+    </details>
+
+    <!-- ══════════ STEP 1 — Applicant information ══════════ -->
+    <div id="opStep1">
+      <form id="opForm1" novalidate onsubmit="return false;">
+
+        <div class="pa-section-head">A. Personal Information</div>
+        <div class="pa-form-card">
+          <p class="pa-note op-lead">Enter your details as they appear on your documents.</p>
+          <div class="pa-row">
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opLast">Last name <span class="req">*</span></label>
+              <input class="pa-input" type="text" id="opLast" name="opLast" required autocomplete="family-name">
+            </div>
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opFirst">First name <span class="req">*</span></label>
+              <input class="pa-input" type="text" id="opFirst" name="opFirst" required autocomplete="given-name">
+            </div>
+          </div>
+          <div class="pa-row">
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opMiddle">Middle name</label>
+              <input class="pa-input" type="text" id="opMiddle" name="opMiddle" aria-describedby="opMiddleHint" autocomplete="additional-name">
+              <div class="pa-hint" id="opMiddleHint">Leave this field blank if not applicable</div>
+            </div>
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opSuffix">Suffix</label>
+              <input class="pa-input" type="text" id="opSuffix" name="opSuffix" placeholder="For example: Jr., Sr., III" aria-describedby="opSuffixHint" >
+              <div class="pa-hint" id="opSuffixHint">Leave this field blank if not applicable</div>
+            </div>
+          </div>
+          <div class="pa-row">
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opGender">Gender <span class="req">*</span></label>
+              <select class="pa-select" id="opGender" name="opGender" required>
+                <option value="" disabled selected>Select gender</option>
+                <option value="Male">Male</option><option value="Female">Female</option>
+              </select>
+            </div>
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opCivil">Civil status <span class="req">*</span></label>
+              <select class="pa-select" id="opCivil" name="opCivil" required>
+                <option value="" disabled selected>Select civil status</option>
+                <option value="Single">Single</option><option value="Married">Married</option><option value="Widowed">Widowed</option><option value="Legally Separated">Legally Separated</option><option value="Annulled">Annulled</option>
+              </select>
+            </div>
+          </div>
+          <div class="pa-row">
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opDob">Date of birth <span class="req">*</span></label>
+              <input class="pa-input" type="date" id="opDob" name="opDob" required autocomplete="bday" onchange="onDobChange()" oninput="onDobChange()">
+            </div>
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opAge">Age <span class="req">*</span></label>
+              <input class="pa-input" type="text" id="opAge" name="opAge" required aria-describedby="opAgeHint" readonly tabindex="-1">
+              <div class="pa-hint" id="opAgeHint">Calculated from your date of birth</div>
+            </div>
+          </div>
+          <div class="pa-row">
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opPob">Place of birth <span class="req">*</span></label>
+              <input class="pa-input" type="text" id="opPob" name="opPob" required aria-describedby="opPobHint" >
+              <div class="pa-hint" id="opPobHint">City and/or province only</div>
+            </div>
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opPhilsys">PhilSys ID number</label>
+              <input class="pa-input" type="text" id="opPhilsys" name="opPhilsys" inputmode="numeric" pattern="\d{4}[\- ]?\d{4}[\- ]?\d{4}([\- ]?\d{4})?" title="Enter your 12- or 16-digit PhilSys number">
+            </div>
+          </div>
+        </div>
+
+        <div class="pa-section-head">B. Contact Details</div>
+        <div class="pa-form-card">
+          <p class="pa-note op-lead">Use contact information you can access for verification.</p>
+          <div class="pa-row">
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opAddress">Home address <span class="req">*</span></label>
+              <input class="pa-input" type="text" id="opAddress" name="opAddress" required autocomplete="street-address">
+            </div>
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opEmail">Email address <span class="req">*</span></label>
+              <input class="pa-input" type="email" id="opEmail" name="opEmail" required aria-describedby="opEmailHint" autocomplete="email">
+              <div class="pa-hint" id="opEmailHint">Your verification code will be sent here</div>
+            </div>
+          </div>
+          <div class="pa-row">
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opMobile">Mobile number <span class="req">*</span></label>
+              <input class="pa-input" type="tel" id="opMobile" name="opMobile" required aria-describedby="opMobileHint" autocomplete="tel" inputmode="numeric" pattern="09\d{9}" title="Enter an 11-digit mobile number starting with 09, for example 09123456789">
+              <div class="pa-hint" id="opMobileHint">For example: 09123456789</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pa-section-head">C. Employment Details</div>
+        <div class="pa-form-card">
+          <p class="pa-note op-lead">Make sure these details match your supporting documents.</p>
+          <div class="pa-row">
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opCompany">Company name <span class="req">*</span></label>
+              <input class="pa-input" type="text" id="opCompany" name="opCompany" required aria-describedby="opCompanyHint" autocomplete="organization">
+              <div class="pa-hint" id="opCompanyHint">Must match your Certificate of Employment</div>
+            </div>
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opJob">Job / position <span class="req">*</span></label>
+              <input class="pa-input" type="text" id="opJob" name="opJob" required aria-describedby="opJobHint" autocomplete="organization-title">
+              <div class="pa-hint" id="opJobHint">This will appear on your permit</div>
+            </div>
+          </div>
+          <div class="pa-required-note" style="margin-top:12px;"><span>*</span> Required field</div>
+        </div>
+
+        <div class="pa-submit-bar">
+          <a href="business-bureau.html" class="pa-btn-back" style="text-decoration:none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Back to Home
+          </a>
+          <button type="button" class="pa-btn-submit" onclick="opSubmitStep1()">
+            Continue
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ══════════ STEP 2 — Supporting documents ══════════ -->
+    <div id="opStep2" style="display:none;">
+      <div class="pa-section-head">D. Supporting Documents</div>
+      <div class="pa-form-card" id="opDocsCard">
+        <p class="pa-note op-lead">Upload clear JPG, JPEG, or PNG copies. Maximum file size: 2 MB each.</p>
+
+        <fieldset class="op-about">
+          <legend>Tell us about your work</legend>
+          <label class="pa-check-item"><input type="checkbox" id="opIsEntertainer" onchange="updateOpDocs()"><span>I am an entertainer, masseur or bar attendant</span></label>
+          <label class="pa-check-item"><input type="checkbox" id="opIsNightclub" onchange="updateOpDocs()"><span>I work in a night club or a similar place of amusement</span></label>
+        </fieldset>
+
+        <div class="pa-doc-row">
+          <div class="pa-field w-half op-doc" id="opDocCoe">
+            <label class="pa-doc-label" for="opDocCoeFile">Certificate of Employment<span class="op-doc-star">&nbsp;<span class="req">*</span></span></label>
+            <input type="file" class="pa-input pa-file-input" id="opDocCoeFile" accept=".jpg,.jpeg,.png" onchange="validateOpFile(this)">
+            <div class="pa-hint">Where to secure: Applicant</div>
+          </div>
+        </div>
+        <div class="pa-doc-row" id="opAffRow" style="display:none;">
+          <div class="pa-field w-half op-doc" id="opDocAff">
+            <label class="pa-doc-label" for="opDocAffFile">Affidavit of Consent<span class="op-doc-star" hidden>&nbsp;<span class="req">*</span></span></label>
+            <input type="file" class="pa-input pa-file-input" id="opDocAffFile" accept=".jpg,.jpeg,.png" onchange="validateOpFile(this)">
+            <div class="pa-hint">Required for applicants below 18 years old, and for ages 18 to 20 who work in night clubs and similar places of amusement. Where to secure: Applicant, notarized by any Notary Public</div>
+          </div>
+        </div>
+
+        <div id="opEntertainerDocs" hidden>
+        <div class="pa-sub-head op-subhead">Additional requirements for entertainers, masseurs and bar attendants</div>
+        <div class="pa-doc-row">
+          <div class="pa-field w-half op-doc" id="opDocBirth">
+            <label class="pa-doc-label" for="opDocBirthFile">Birth Certificate<span class="op-doc-star" hidden>&nbsp;<span class="req">*</span></span></label>
+            <input type="file" class="pa-input pa-file-input" id="opDocBirthFile" accept=".jpg,.jpeg,.png" onchange="validateOpFile(this)">
+            <div class="pa-hint">Where to secure: Philippine Statistics Authority</div>
+          </div>
+          <div class="pa-field w-half op-doc" id="opDocParentId">
+            <label class="pa-doc-label" for="opDocParentIdFile">Valid ID of parent or qualified guardian<span class="op-doc-star" hidden>&nbsp;<span class="req">*</span></span></label>
+            <input type="file" class="pa-input pa-file-input" id="opDocParentIdFile" accept=".jpg,.jpeg,.png" onchange="validateOpFile(this)">
+            <div class="pa-hint">For the parent’s consent with appearance. Where to secure: Any Notary Public</div>
+          </div>
+        </div>
+        <div class="pa-doc-row">
+          <div class="pa-field w-half op-doc" id="opDocHealth">
+            <label class="pa-doc-label" for="opDocHealthFile">Health ID<span class="op-doc-star" hidden>&nbsp;<span class="req">*</span></span></label>
+            <input type="file" class="pa-input pa-file-input" id="opDocHealthFile" accept=".jpg,.jpeg,.png" onchange="validateOpFile(this)">
+            <div class="pa-hint">Required for entertainers, masseurs and bar attendants</div>
+          </div>
+        </div>
+        </div>
+        <div class="pa-required-note" style="margin-top:8px;"><span>*</span> Required field</div>
+      </div>
+
+      <div class="pa-submit-bar" id="opNav2">
+        <button type="button" class="pa-btn-back" onclick="opGo(1)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+        <button type="button" class="pa-btn-submit" onclick="opSubmitStep2()">
+          Continue
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════ STEP 3 — Payment ══════════ -->
+    <div id="opStep3" style="display:none;">
+      <div class="pa-section-head">E. Payment Details</div>
+      <div class="pa-form-card">
+        <p class="pa-note op-lead">Copy the information from your official receipt.</p>
+        <p class="pa-note op-fee">Pay the fee at the City Treasurer's Office first: Php 125.00 for a new or updated renewal, Php 156.25 for a late renewal. Then enter the details of your official receipt below.</p>
+        <form id="opForm3" novalidate onsubmit="return false;">
+          <div class="pa-row">
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opOrNo">OR number <span class="req">*</span></label>
+              <input class="pa-input" type="text" id="opOrNo" name="opOrNo" required >
+            </div>
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opOrExt">OR extension <span class="req">*</span></label>
+              <input class="pa-input" type="text" id="opOrExt" name="opOrExt" required aria-describedby="opOrExtHint" >
+              <div class="pa-hint" id="opOrExtHint">For example: 2001-A</div>
+            </div>
+          </div>
+          <div class="pa-row">
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opOrAmount">OR amount <span class="req">*</span></label>
+              <input class="pa-input" type="text" id="opOrAmount" name="opOrAmount" required inputmode="decimal" pattern="\d+(\.\d{1,2})?" title="Enter the amount, for example 125.00">
+            </div>
+            <div class="pa-field w-half">
+              <label class="pa-label" for="opOrDate">OR date <span class="req">*</span></label>
+              <input class="pa-input" type="date" id="opOrDate" name="opOrDate" required >
+            </div>
+          </div>
+          <div class="pa-doc-row" style="margin-top:6px;">
+          <div class="pa-field w-half op-doc" id="opDocOr">
+            <label class="pa-doc-label" for="opDocOrFile">Official Receipt<span class="op-doc-star">&nbsp;<span class="req">*</span></span></label>
+            <input type="file" class="pa-input pa-file-input" id="opDocOrFile" accept=".jpg,.jpeg,.png" onchange="validateOpFile(this)">
+            <div class="pa-hint">Upload a clear copy of your official receipt. Where to secure: City Treasurer’s Office</div>
+          </div>
+          </div>
+          <div class="pa-divider" style="margin:20px 0 16px;"></div>
+          <label class="pa-check-item op-cert">
+            <input type="checkbox" id="opCertify" required>
+            <span>I hereby certify that all the information provided are true and correct based on personal knowledge of facts and further consent to the collection, use, and processing of my personal information by City Government of Davao for the purpose of processing my Occupational Permit application. I understand my information may be shared with relevant authorities and service providers as necessary. I acknowledge my rights regarding my personal data as outlined by data privacy laws.</span>
+          </label>
+          <div class="pa-required-note" style="margin-top:14px;"><span>*</span> Required field</div>
+        </form>
+      </div>
+
+      <div class="pa-submit-bar" id="opNav3">
+        <button type="button" class="pa-btn-back" onclick="opGo(2)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+        <button type="button" class="pa-btn-submit" onclick="opSubmitStep3()">
+          Review &amp; Submit
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════ SUCCESS ══════════ -->
+    <div class="pa-success" id="opSuccess" style="display:none;">
+      <div class="pa-success-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h2>Application Submitted</h2>
+      <p>Your Occupational Permit application has been submitted. Please keep your control number for tracking and reference.</p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:24px; justify-content:center; align-items:center; margin-top:20px; background:#fff; border:1.5px solid #e2e5ef; border-radius:12px; padding:28px; max-width:500px;">
+        <div id="docQrCode" style="width:160px; height:160px; flex-shrink:0;"></div>
+        <div style="text-align:left;">
+          <div class="pa-sub-head" style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">Control No.</div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div id="docControlNo" style="font-family:'Oswald', sans-serif; font-size:2rem; font-weight:700; color:#0d1f4e; letter-spacing:0.05em;">000000</div>
+            <button type="button" id="copyControlNoBtn" onclick="copyControlNumber()" title="Copy control number" aria-label="Copy control number" style="background:none; border:1.5px solid #d0d4e0; border-radius:6px; padding:6px; cursor:pointer; color:#0d1f4e; display:flex;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <p style="font-size:0.8rem; color:#888; margin-top:8px; max-width:240px;">Use the QR code or your control number to follow your application in View Application Status.</p>
+        </div>
+      </div>
+
+      <div id="opInterviewNote" class="op-interview" role="note" hidden>
+        <strong>Please present yourself for an interview.</strong>
+        Applicants below 18, and entertainers, masseurs or bar attendants aged 18 to 20, must come to the Business Bureau office for an interview before the permit is approved.
+      </div>
+      <p class="op-next">When approved, your Occupational Permit is digitally signed and ready to download from <strong>View Application Status</strong>.</p>
+
+      <button type="button" class="pa-btn-submit" style="margin-top:12px;" onclick="window.location.href='view-application-status.html'">
+        View Application Status
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <a href="business-bureau.html" class="pa-sub-head" style="text-decoration:none; margin-top:20px; font-size:0.83rem; display:flex; align-items:center; gap:4px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Return to Home
+      </a>
+    </div>
+
+    <div id="opPrivacy" style="margin-top:28px;">
+      <div class="pa-privacy-banner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>All information collected during the course of this inspection shall be handled in accordance with applicable data privacy laws and regulations, including the <strong>Data Privacy Act of 2012 (Republic Act No. 10173)</strong>. The contents of this report are intended strictly for official and internal use. They shall not be disclosed, shared, or distributed to unauthorized parties, except when required by law or relevant regulatory authorities. All reasonable and appropriate measures have been implemented to ensure the confidentiality, integrity, and security of the data collected.</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ============================================================
+    FOOTER
+  ============================================================ -->
+  <footer id="contact">
+    <div class="footer-inner">
+
+      <!-- Column 1: Location -->
+      <div class="footer-col">
+        <h4>Location</h4>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+          <span>Ground Floor, Sangguniang Panlungsod Building, San Pedro Street (near Bolton Street), Poblacion District, Davao City</span>
+        </div>
+      </div>
+
+      <!-- Column 2: Contact Information -->
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+          </svg>
+          <span>(082) 241-1000 Loc 377/378</span>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          <span>busbureau@davaocity.gov.ph</span>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" fill="#b8973a" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.913 1.454 5.512 3.726 7.21V22l3.405-1.869c.909.252 1.871.388 2.869.388 5.523 0 10-4.144 10-9.259S17.523 2 12 2zm1.007 12.462l-2.548-2.718-4.976 2.718 5.474-5.808 2.61 2.718 4.913-2.718-5.473 5.808z"/>
+          </svg>
+          <a href="https://m.me/busbureaudavao" target="_blank" rel="noopener"
+             style="color:rgba(255,255,255,0.85); transition:color 0.2s;"
+             onmouseover="this.style.color='#b8973a'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">
+            Business Bureau - Davao City
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 4: Logos -->
+      <div class="footer-col footer-logos">
+        <div class="logo-grid">
+          <div class="logo-placeholder">
+            <img src="Images/city-government logo.png" alt="Logo 1" class="partner-logo">
+          </div>
+          <div class="logo-placeholder">
+            <img src="Images/life-is-here.png" alt="Logo 2" class="partner-logo">
+          </div>
+          <div class="logo-placeholder">
+            <img src="Images/dcplinado.png" alt="Logo 3" class="partner-logo">
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end .footer-inner -->
+
+    <div class="footer-bottom">
+      &copy; <span id="copyrightYear">2025</span> Business Bureau – City Government of Davao. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Settings widget -->
+  <div class="settings-wrap" id="settingsWrap">
+    <button class="settings-btn" id="settingsBtn" aria-label="Settings" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+    <div class="settings-dropdown" id="settingsDropdown" aria-hidden="true">
+      <div class="settings-label">Admin</div>
+      <div class="settings-row">
+        <span class="settings-row-text">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Enter Admin Mode
+        </span>
+        <button class="settings-toggle settings-toggle--disabled" role="switch" aria-checked="false" disabled title="Coming soon">
+          <span class="settings-toggle-thumb"></span>
+        </button>
+      </div>
+      <div class="settings-coming-soon">Admin features coming soon</div>
+    </div>
+  </div>
+
+
+
+
+  <script src="auth-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="applications.js"></script>
+  <script src="main.js"></script>
+  <script src="permit-core.js"></script>
+
+  <script>
+
+    /* ============================================================
+       OCCUPATIONAL PERMIT (page-specific)
+       1 Applicant Information → 2 Supporting Documents → 3 Payment → Review → Submit
+       Document rules follow the 2026 Citizen's Charter.
+       Shared helpers (validation, review modal, control number, QR) are in permit-core.js.
+    ============================================================ */
+    const OP_DOC_EXT = ['jpg', 'jpeg', 'png'];
+    const OP_DOC_MAX = 2 * 1024 * 1024;   // 2 MB each
+
+    function opSetStepper(n) {
+      [1, 2, 3].forEach(function (i) {
+        const el = document.getElementById('opInd' + i);
+        el.classList.toggle('active', i === n);
+        el.classList.toggle('done', i < n);
+      });
+    }
+    function opShow(id) {
+      ['opStep1', 'opStep2', 'opStep3', 'opSuccess'].forEach(function (s) {
+        document.getElementById(s).style.display = (s === id) ? (s === 'opSuccess' ? 'flex' : 'block') : 'none';
+      });
+      document.getElementById('opPrivacy').style.display = (id === 'opSuccess') ? 'none' : 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function opGo(n) { opSetStepper(n); opShow('opStep' + n); if (n === 2) updateOpDocs(); }
+
+    /* Age is calculated from the date of birth (never typed) */
+    function opAge() {
+      const v = document.getElementById('opDob').value; if (!v) return null;
+      const b = new Date(v + 'T00:00:00'), t = new Date();
+      if (isNaN(b) || b > t) return null;
+      let a = t.getFullYear() - b.getFullYear();
+      const m = t.getMonth() - b.getMonth();
+      if (m < 0 || (m === 0 && t.getDate() < b.getDate())) a--;
+      return a;
+    }
+    function onDobChange() {
+      const a = opAge();
+      const el = document.getElementById('opAge');
+      el.value = (a === null) ? '' : String(a);
+      if (a !== null) clearInvalid(el);
+    }
+    (function () {      // dates cannot be in the future
+      const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+      const iso = today.toISOString().slice(0, 10);
+      document.getElementById('opDob').max = iso;
+      document.getElementById('opOrDate').max = iso;
+    })();
+
+    /* ── Step 1 ── */
+    function opSubmitStep1() {
+      const step = document.getElementById('opStep1');
+      onDobChange();
+      const result = validateRequiredIn(document.getElementById('opForm1'), { checkOptional: true });
+      if (result !== true) {
+        showFlowError(step.querySelector('.pa-submit-bar'), 'Please complete the ' + result + ' highlighted field' + (result > 1 ? 's' : '') + ' to continue.');
+        focusFirstInvalid(step);
+        return;
+      }
+      opGo(2);
+    }
+
+    /* ── Step 2: which documents are required (2026 Citizen's Charter) ──
+       Required for everyone: Certificate of Employment and
+       Official Receipt. Affidavit of Consent (shown only when it applies): applicants
+       below 18, and ages 18–20 who work in a night club or similar place of amusement. Entertainers, masseurs and
+       bar attendants (box ticked): Birth Certificate, Valid ID of parent or qualified
+       guardian and Health ID are shown and required; otherwise they are hidden. */
+    function opNeeds() {
+      const age = opAge();
+      const entertainer = document.getElementById('opIsEntertainer').checked;
+      const night = document.getElementById('opIsNightclub').checked;
+      const consent = age !== null && (age < 18 || (age >= 18 && age <= 20 && night));
+      return { age: age, entertainer: entertainer, night: night, consent: consent };
+    }
+    function opSetRequired(id, required) {
+      const box = document.getElementById(id);
+      box.dataset.required = required ? '1' : '';
+      const star = box.querySelector('.op-doc-star');
+      if (star) star.hidden = !required;
+      const input = box.querySelector('input[type="file"]');
+      if (input) { input.setAttribute('aria-required', required ? 'true' : 'false'); if (!required) clearInvalid(input); }
+    }
+    function updateOpDocs() {
+      const n = opNeeds();
+      opSetRequired('opDocCoe', true);
+      opSetRequired('opDocOr', true);
+      opSetRequired('opDocAff', n.consent);
+      // Affidavit of Consent: only below 18, or ages 18-20 who work in a night club or similar place
+      const affRow = document.getElementById('opAffRow');
+      affRow.style.display = n.consent ? '' : 'none';
+      if (!n.consent) { const f = affRow.querySelector('input[type="file"]'); f.value = ''; clearInvalid(f); }
+      opSetRequired('opDocBirth', n.entertainer);
+      opSetRequired('opDocParentId', n.entertainer);
+      opSetRequired('opDocHealth', n.entertainer);
+      // Entertainers, masseurs and bar attendants only: hide (and clear) their extra documents otherwise
+      const extra = document.getElementById('opEntertainerDocs');
+      extra.hidden = !n.entertainer;
+      if (!n.entertainer) extra.querySelectorAll('input[type="file"]').forEach(function (f) { f.value = ''; clearInvalid(f); });
+    }
+
+    function validateOpFile(input) {
+      clearInvalid(input);
+      const f = input.files[0]; if (!f) return;
+      const ext = f.name.split('.').pop().toLowerCase();
+      if (OP_DOC_EXT.indexOf(ext) === -1) { input.value = ''; markInvalid(input, 'Only JPG, JPEG, or PNG files are accepted.'); return; }
+      if (f.size > OP_DOC_MAX) { input.value = ''; markInvalid(input, 'This file is larger than 2 MB. Please choose a smaller file.'); return; }
+      isImageFile(f).then(function (ok) {
+        if (!ok && input.files[0] === f) { input.value = ''; markInvalid(input, 'This file is not a valid JPG, JPEG or PNG image. Please choose a different file.'); }
+      });
+    }
+    function opSubmitStep2() {
+      const card = document.getElementById('opDocsCard');
+      clearAllInvalid(card);
+      let missing = 0;
+      card.querySelectorAll('.op-doc').forEach(function (box) {
+        if (box.dataset.required !== '1') return;
+        const input = box.querySelector('input[type="file"]');
+        if (input.files.length === 0) { markInvalid(input, 'Please upload this document.'); missing++; }
+      });
+      if (missing) {
+        showFlowError(document.getElementById('opNav2'), missing === 1 ? 'One required document is missing. Please upload it to continue.' : missing + ' required documents are missing. Please upload them to continue.');
+        focusFirstInvalid(card);
+        return;
+      }
+      opGo(3);
+    }
+
+    /* ── Step 3 ── */
+    function opSubmitStep3() {
+      const form = document.getElementById('opForm3');
+      const result = validateRequiredIn(form);
+      let extra = 0;
+      const amt = document.getElementById('opOrAmount');
+      if (amt.value.trim() && !/^\d+(\.\d{1,2})?$/.test(amt.value.trim())) { markInvalid(amt, 'Enter the amount, for example 125.00.'); extra++; }
+      const orFile = document.getElementById('opDocOrFile');       // the official receipt is uploaded on this step
+      if (orFile.files.length === 0) { markInvalid(orFile, 'Please upload your official receipt.'); extra++; }
+      if (result !== true || extra) {
+        const total = (result === true ? 0 : result) + extra;
+        showFlowError(document.getElementById('opNav3'), 'Please complete the ' + total + ' highlighted field' + (total > 1 ? 's' : '') + ' to continue.');
+        focusFirstInvalid(document.getElementById('opStep3'));
+        return;
+      }
+      opOpenReview();
+    }
+
+    /* ── Review ── */
+    function opFmtDate(v) {
+      if (!v) return '';
+      const d = new Date(v + 'T00:00:00'); return isNaN(d) ? v : d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+    function opFullName() {
+      return [val('opFirst'), val('opMiddle'), val('opLast'), val('opSuffix')].filter(Boolean).join(' ');
+    }
+    function opOpenReview() {
+      const sec = function (t) { return '<div class="pa-sub-head" style="margin:18px 0 8px;">' + t + '</div>'; };
+      const rows = function (list) { return '<div style="padding:4px 0 12px; border-bottom:1px solid #e2e5ef;">' + list.map(function (r) { return reviewRow(r[0], escapeHtml(r[1])); }).join('') + '</div>'; };
+      let html = '<p class="pa-note" style="margin:0 0 4px;">Please review your application before submitting.</p>';
+      html += sec('Personal Information') + rows([
+        ['Name', opFullName()], ['Gender', val('opGender')], ['Civil status', val('opCivil')],
+        ['Date of birth', opFmtDate(val('opDob'))], ['Age', val('opAge')], ['Place of birth', val('opPob')], ['PhilSys ID number', val('opPhilsys')]]);
+      html += sec('Contact Details') + rows([['Home address', val('opAddress')], ['Email address', val('opEmail')], ['Mobile number', val('opMobile')]]);
+      html += sec('Employment Details') + rows([['Company name', val('opCompany')], ['Job / position', val('opJob')]]);
+      const docs = [];
+      document.querySelectorAll('#opDocsCard .op-doc').forEach(function (box) {
+        const f = box.querySelector('input[type="file"]').files[0];
+        if (!f && box.dataset.required !== '1') return;
+        docs.push([box.querySelector('.pa-doc-label').childNodes[0].textContent.trim(), f ? f.name : '— No file uploaded —']);
+      });
+      html += sec('Supporting Documents') + rows(docs);
+      html += sec('Payment Details') + rows([['OR number', val('opOrNo')], ['OR extension', val('opOrExt')], ['OR amount', 'Php ' + val('opOrAmount')], ['OR date', opFmtDate(val('opOrDate'))],
+        ['Official Receipt (file)', (document.getElementById('opDocOrFile').files[0] || {}).name || '— No file uploaded —']]);
+      document.getElementById('docReviewBody').innerHTML = html;
+      openReviewModal('docReviewModal');
+    }
+    function closeDocReview() { closeReviewModal('docReviewModal'); }
+
+    /* ── Sign-in gate (auth.js). If the sign-in files are missing the page still works;
+       the server enforces access. ── */
+    function withSignIn(key, reason) {
+      if (typeof BBAuth === 'undefined' || !BBAuth.isGated(key)) return Promise.resolve();
+      return BBAuth.requireSignIn({ reason: reason });
+    }
+    function prefillFromAccount() {
+      if (typeof BBAuth === 'undefined') return;
+      BBAuth.onChange(function (s) {
+        if (!s || !s.user) return;
+        const set = function (id, v) { const el = document.getElementById(id); if (el && !el.value && v) el.value = v; };
+        set('opEmail', s.user.email);   // only the email; the name fields start blank
+      });
+    }
+
+    function confirmDocSubmit() {
+      withSignIn('occupational', 'Your session has ended. Please sign in again to submit your application.').then(function () {
+        closeDocReview();
+        const controlNo = generateControlNumber('OCP');
+        if (typeof BBApps !== 'undefined') BBApps.recordSubmission({ controlNo: controlNo, type: 'Occupational Permit (Online)', business: val('opCompany') });
+        document.getElementById('docControlNo').textContent = controlNo;
+        renderPlaceholderQR('docQrCode', controlNo);
+        // Charter: below 18, or entertainer/masseur/bar attendant aged 18–20, must come for an interview
+        const n = opNeeds();
+        document.getElementById('opInterviewNote').hidden = !(n.age !== null && (n.age < 18 || (n.entertainer && n.age <= 20)));
+        document.getElementById('opSteps').style.display = 'none';
+        opShow('opSuccess');
+      }).catch(function () { /* sign-in dialog closed: stay on the review screen */ });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof BBAuth !== 'undefined') {
+        BBAuth.guardPage('occupational', { reason: 'Sign in to apply for an Occupational Permit online.' });
+        prefillFromAccount();
+      }
+      const missing = [];
+      if (typeof validateRequiredIn !== 'function') missing.push('permit-core.js');
+      if (typeof BBAuth === 'undefined') missing.push('auth.js');
+      if (missing.length) {
+        const box = document.createElement('div');
+        box.setAttribute('role', 'alert');
+        box.style.cssText = 'margin:0 0 20px;padding:14px 16px;border:1px solid #e3b4ae;background:#fdf1ef;color:#9b2c20;border-radius:8px;font:600 0.9rem "Source Sans 3",sans-serif;line-height:1.5;';
+        box.textContent = 'Some page files did not load: ' + missing.join(', ') + '. Make sure they are in the same folder as this page, then refresh (Ctrl+F5).';
+        const m = document.getElementById('paMain'); m.insertBefore(box, m.firstChild);
+      }
+    });
+  </script>
+
+  <!-- ============================================================
+    OCCUPATIONAL PERMIT REVIEW MODAL
+  ============================================================ -->
+  <div id="docReviewModal" class="review-overlay" style="display:none;" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="docReviewModalTitle">
+    <div class="review-modal">
+
+      <div class="review-modal-head">
+        <div class="review-modal-title" id="docReviewModalTitle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Review Your Application
+        </div>
+        <button type="button" class="review-close-btn" onclick="closeDocReview()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="review-modal-body" id="docReviewBody">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="review-modal-foot">
+        <button type="button" class="pa-btn-back" onclick="closeDocReview()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Edit Application
+        </button>
+        <button type="button" class="pa-btn-submit" onclick="confirmDocSubmit()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Confirm &amp; Submit
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
